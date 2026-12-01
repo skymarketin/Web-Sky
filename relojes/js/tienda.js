@@ -5,7 +5,12 @@
   var WHATSAPP = "573182258333";
   var CLAVE_CARRITO = "skyrelojes_carrito_v1";
   var BASE = "/relojes";
-  var RELOJES = window.RELOJES || [];
+  /* Los colores marcados agotado (sin stock en Statur) no se muestran; un modelo sin colores disponibles desaparece */
+  var RELOJES = (window.RELOJES || []).map(function (m) {
+    var c = {}; for (var k in m) c[k] = m[k];
+    c.variantes = m.variantes.filter(function (v) { return !v.agotado; });
+    return c;
+  }).filter(function (m) { return m.variantes.length; });
 
   var COLORES = {
     "Negro": "#1d1d1b", "Negro Total": "#000000", "Blanco": "#f4f3ef", "Azul": "#22426b",

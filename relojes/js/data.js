@@ -1,4 +1,5 @@
 /* Catálogo Sky Relojes. Fichas técnicas de casio.com; precio = precio sugerido al público (PSP) de Statur.
+   agotado: true en una variante la oculta de la tienda (sin stock en Statur); se quita cuando vuelva.
    rating: null hasta tener una calificación verificable con fuente, ej. {valor: 4.5, total: 120, fuente: 'Nombre', url: 'https://...'} */
 window.RELOJES = [
  {
@@ -36,21 +37,24 @@ window.RELOJES = [
     "color": "Negro",
     "precio": 184400,
     "img": "img/mtp-v002d-1b3udf.jpg",
-    "fotos": []
+    "fotos": [],
+    "agotado": true
    },
    {
     "code": "MTP-V002D-2B3UDF",
     "color": "Azul",
     "precio": 184400,
     "img": "img/mtp-v002d-2b3udf.jpg",
-    "fotos": []
+    "fotos": [],
+    "agotado": true
    },
    {
     "code": "MTP-V002D-7B3UDF",
     "color": "Blanco",
     "precio": 184400,
     "img": "img/mtp-v002d-7b3udf.jpg",
-    "fotos": []
+    "fotos": [],
+    "agotado": true
    }
   ]
  },
@@ -98,7 +102,8 @@ window.RELOJES = [
     "color": "Azul",
     "precio": 192600,
     "img": "img/mtp-v004d-2budf.jpg",
-    "fotos": []
+    "fotos": [],
+    "agotado": true
    },
    {
     "code": "MTP-V004D-7B2UDF",
@@ -109,7 +114,8 @@ window.RELOJES = [
      "img/vida/mtp-v004d-7b2udf-1.jpg",
      "img/vida/mtp-v004d-7b2udf-2.jpg",
      "img/vida/mtp-v004d-7b2udf-3.jpg"
-    ]
+    ],
+    "agotado": true
    },
    {
     "code": "MTP-V004D-7BUDF",
@@ -119,7 +125,8 @@ window.RELOJES = [
     "fotos": [
      "img/vida/mtp-v004d-7budf-1.jpg",
      "img/vida/mtp-v004d-7budf-2.jpg"
-    ]
+    ],
+    "agotado": true
    }
   ]
  },
@@ -228,7 +235,8 @@ window.RELOJES = [
     "color": "Azul",
     "precio": 146700,
     "img": "img/mtp-v005l-2b4udf.jpg",
-    "fotos": []
+    "fotos": [],
+    "agotado": true
    },
    {
     "code": "MTP-V005L-7B4UDF",
@@ -237,7 +245,8 @@ window.RELOJES = [
     "img": "img/mtp-v005l-7b4udf.jpg",
     "fotos": [
      "img/vida/mtp-v005l-7b4udf-1.jpg"
-    ]
+    ],
+    "agotado": true
    }
   ]
  },
@@ -285,7 +294,8 @@ window.RELOJES = [
     "fotos": [
      "img/vida/mtp-v001gl-7budf-1.jpg",
      "img/vida/mtp-v001gl-7budf-2.jpg"
-    ]
+    ],
+    "agotado": true
    },
    {
     "code": "MTP-V001GL-9BUDF",
@@ -408,7 +418,8 @@ window.RELOJES = [
     "color": "Negro",
     "precio": 347500,
     "img": "img/mtp-v300d-1audf.jpg",
-    "fotos": []
+    "fotos": [],
+    "agotado": true
    },
    {
     "code": "MTP-V300D-2AUDF",
@@ -422,7 +433,8 @@ window.RELOJES = [
     "color": "Blanco",
     "precio": 348000,
     "img": "img/mtp-v300d-7audf.jpg",
-    "fotos": []
+    "fotos": [],
+    "agotado": true
    },
    {
     "code": "MTP-V300B-1AUDF",
@@ -473,7 +485,8 @@ window.RELOJES = [
      "img/vida/mtp-1381d-1avdf-1.jpg",
      "img/vida/mtp-1381d-1avdf-2.jpg",
      "img/vida/mtp-1381d-1avdf-3.jpg"
-    ]
+    ],
+    "agotado": true
    },
    {
     "code": "MTP-1381D-7AVDF",
@@ -535,14 +548,16 @@ window.RELOJES = [
     "img": "img/mtp-1374d-1a3vdf.jpg",
     "fotos": [
      "img/vida/mtp-1374d-1a3vdf-1.jpg"
-    ]
+    ],
+    "agotado": true
    },
    {
     "code": "MTP-1374D-7A2VDF",
     "color": "Blanco",
     "precio": 442500,
     "img": "img/mtp-1374d-7a2vdf.jpg",
-    "fotos": []
+    "fotos": [],
+    "agotado": true
    }
   ]
  },
@@ -833,7 +848,8 @@ window.RELOJES = [
     "fotos": [
      "img/vida/ltp-v002d-2b3udf-1.jpg",
      "img/vida/ltp-v002d-2b3udf-2.jpg"
-    ]
+    ],
+    "agotado": true
    },
    {
     "code": "LTP-V002D-4BUDF",
@@ -918,7 +934,8 @@ window.RELOJES = [
     "img": "img/ltp-vt01d-7budf.jpg",
     "fotos": [
      "img/vida/ltp-vt01d-7budf-1.jpg"
-    ]
+    ],
+    "agotado": true
    }
   ]
  },
@@ -1055,7 +1072,8 @@ window.RELOJES = [
     "color": "Blanco",
     "precio": 192600,
     "img": "img/ltp-v006d-7b2udf.jpg",
-    "fotos": []
+    "fotos": [],
+    "agotado": true
    }
   ]
  },
@@ -1100,14 +1118,16 @@ window.RELOJES = [
     "img": "img/ltp-v004d-2budf.jpg",
     "fotos": [
      "img/vida/ltp-v004d-2budf-1.jpg"
-    ]
+    ],
+    "agotado": true
    },
    {
     "code": "LTP-V004D-7BUDF",
     "color": "Blanco",
     "precio": 192600,
     "img": "img/ltp-v004d-7budf.jpg",
-    "fotos": []
+    "fotos": [],
+    "agotado": true
    }
   ]
  },
@@ -1235,7 +1255,8 @@ window.RELOJES = [
     "fotos": [
      "img/vida/ltp-1241d-3adf-1.jpg",
      "img/vida/ltp-1241d-3adf-2.jpg"
-    ]
+    ],
+    "agotado": true
    },
    {
     "code": "LTP-1241D-4A3DF",
@@ -1303,7 +1324,8 @@ window.RELOJES = [
     "color": "Azul",
     "precio": 232700,
     "img": "img/ltp-1183a-2adf.webp",
-    "fotos": []
+    "fotos": [],
+    "agotado": true
    },
    {
     "code": "LTP-1183A-7ADF",
@@ -1352,7 +1374,8 @@ window.RELOJES = [
      "img/vida/ltp-1215a-1a2df-1.jpg",
      "img/vida/ltp-1215a-1a2df-2.jpg",
      "img/vida/ltp-1215a-1a2df-3.jpg"
-    ]
+    ],
+    "agotado": true
    },
    {
     "code": "LTP-1215A-1ADF",
@@ -1418,7 +1441,8 @@ window.RELOJES = [
     "fotos": [
      "img/vida/ltp-v001gl-1budf-1.jpg",
      "img/vida/ltp-v001gl-1budf-2.jpg"
-    ]
+    ],
+    "agotado": true
    },
    {
     "code": "LTP-V001GL-7BUDF",
@@ -1560,7 +1584,8 @@ window.RELOJES = [
     "fotos": [
      "img/vida/mtp-1302d-1a2vdf-1.jpg",
      "img/vida/mtp-1302d-1a2vdf-2.jpg"
-    ]
+    ],
+    "agotado": true
    }
   ]
  },
@@ -1984,14 +2009,16 @@ window.RELOJES = [
     "color": "Negro",
     "precio": 165500,
     "img": "img/mtp-v005d-1b5udf.jpg",
-    "fotos": []
+    "fotos": [],
+    "agotado": true
    },
    {
     "code": "MTP-V005D-7BUDF",
     "color": "Blanco",
     "precio": 165500,
     "img": "img/mtp-v005d-7budf.jpg",
-    "fotos": []
+    "fotos": [],
+    "agotado": true
    },
    {
     "code": "MTP-V005D-2B5UDF",
@@ -2000,7 +2027,8 @@ window.RELOJES = [
     "img": "img/mtp-v005d-2b5udf.jpg",
     "fotos": [
      "img/vida/mtp-v005d-2b5udf-1.jpg"
-    ]
+    ],
+    "agotado": true
    }
   ]
  },
@@ -2312,7 +2340,8 @@ window.RELOJES = [
     "fotos": [
      "img/vida/mtp-v001l-7budf-1.jpg",
      "img/vida/mtp-v001l-7budf-2.jpg"
-    ]
+    ],
+    "agotado": true
    }
   ]
  },
@@ -3225,7 +3254,8 @@ window.RELOJES = [
      "img/vida/mtp-b170-3evdf-2.jpg",
      "img/vida/mtp-b170-3evdf-3.jpg",
      "img/vida/mtp-b170-3evdf-4.jpg"
-    ]
+    ],
+    "agotado": true
    }
   ]
  },
@@ -3269,14 +3299,16 @@ window.RELOJES = [
      "img/vida/mtp-b145d-2a2vdf-1.jpg",
      "img/vida/mtp-b145d-2a2vdf-2.jpg",
      "img/vida/mtp-b145d-2a2vdf-3.jpg"
-    ]
+    ],
+    "agotado": true
    },
    {
     "code": "MTP-B145D-3AVDF",
     "color": "Verde",
     "precio": 417900,
     "img": "img/mtp-b145d-3avdf.jpg",
-    "fotos": []
+    "fotos": [],
+    "agotado": true
    },
    {
     "code": "MTP-B145D-9AVDF",
@@ -3510,7 +3542,8 @@ window.RELOJES = [
     "color": "Negro",
     "precio": 261400,
     "img": "img/mtp-vd03d-1audf.jpg",
-    "fotos": []
+    "fotos": [],
+    "agotado": true
    },
    {
     "code": "MTP-VD03D-2A2UDF",
@@ -3524,7 +3557,8 @@ window.RELOJES = [
     "color": "Verde",
     "precio": 260600,
     "img": "img/mtp-vd03d-3a1udf.jpg",
-    "fotos": []
+    "fotos": [],
+    "agotado": true
    }
   ]
  },
@@ -3652,7 +3686,8 @@ window.RELOJES = [
     "color": "Verde",
     "precio": 348300,
     "img": "img/mtp-vc01d-3eudf.jpg",
-    "fotos": []
+    "fotos": [],
+    "agotado": true
    }
   ]
  },
@@ -4354,7 +4389,8 @@ window.RELOJES = [
     "color": "Dorado",
     "precio": 331000,
     "img": "img/ltp-1128n-9ardf.jpg",
-    "fotos": []
+    "fotos": [],
+    "agotado": true
    }
   ]
  },
@@ -4512,7 +4548,8 @@ window.RELOJES = [
     "color": "Dorado",
     "precio": 300000,
     "img": "img/ltp-1169n-9ardf.jpg",
-    "fotos": []
+    "fotos": [],
+    "agotado": true
    }
   ]
  },
