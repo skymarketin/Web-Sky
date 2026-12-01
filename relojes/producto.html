@@ -54,6 +54,9 @@
   .var-btn[aria-pressed="true"] span { color: var(--tinta); font-weight: 600; }
 
   .comprar { display: grid; grid-template-columns: auto 1fr; gap: 10px; }
+  .escasez { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font: 600 14.5px/1.2 var(--t-texto); color: #a8283a; }
+  .escasez::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #a8283a; box-shadow: 0 0 0 4px rgba(168, 40, 58, .15); }
+  .escasez[hidden] { display: none; }
   .comprar .cantidad { margin: 0; height: 52px; }
   .comprar .cantidad button { height: 50px; width: 42px; }
   .medir { margin: 12px 0 0; padding-left: 20px; display: grid; gap: 6px; color: var(--arena-200); font-size: 14.5px; }
@@ -155,6 +158,7 @@
           '<div class="dato"><strong>' + esc(wr.corto) + '</strong><span>Agua</span></div>' +
         "</div>" +
         '<div class="selector"><div class="selector-t">Color: <b id="colorVar"></b></div><div class="variantes" id="variantes"></div></div>' +
+        '<p class="escasez" id="escasez" hidden></p>' +
         '<div class="comprar"><div class="cantidad"><button type="button" id="menos" aria-label="Quitar uno">−</button><span id="qty">1</span><button type="button" id="mas" aria-label="Agregar uno">+</button></div>' +
         '<button class="btn btn-verde" id="agregar" type="button">Agregar al carrito</button></div>' +
         '<ul class="beneficios">' +
@@ -212,6 +216,11 @@
     pintarGaleria();
     document.getElementById("refVar").textContent = v.code;
     document.getElementById("precioVar").textContent = T.precio(v.precio);
+    /* Escasez: con menos de 5 unidades en Statur (campo stock de data.js) se avisa cuántas quedan */
+    var esc = document.getElementById("escasez");
+    esc.hidden = !(v.stock > 0 && v.stock < 5);
+    esc.textContent = v.stock === 1 ? "Queda 1 unidad disponible" : "Quedan " + v.stock + " unidades disponibles";
+    if (v.stock > 0 && qty > v.stock) { qty = v.stock; pintarQty(); }
     document.getElementById("colorVar").textContent = v.color;
     document.querySelectorAll("[data-code]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.code === v.code)); });
     history.replaceState(null, "", location.pathname + "?id=" + m.id + "&color=" + encodeURIComponent(v.code));
@@ -229,7 +238,7 @@
 
   /* Cantidad y carrito */
   function pintarQty() { document.getElementById("qty").textContent = qty; }
-  document.getElementById("mas").addEventListener("click", function () { qty = Math.min(qty + 1, 10); pintarQty(); });
+  document.getElementById("mas").addEventListener("click", function () { qty = Math.min(qty + 1, v.stock > 0 ? Math.min(v.stock, 10) : 10); pintarQty(); });
   document.getElementById("menos").addEventListener("click", function () { qty = Math.max(qty - 1, 1); pintarQty(); });
   document.getElementById("agregar").addEventListener("click", function () { T.agregar(m.id, v.code, qty); qty = 1; pintarQty(); });
 
