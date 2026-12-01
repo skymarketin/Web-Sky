@@ -259,17 +259,30 @@
     var min = precioMin(m), max = precioMax(m);
     var cols = colores(m);
     var estrellas = m.rating ? '<span class="estrellas"><span class="e">★★★★★</span>' + String(m.rating.valor).replace(".", ",") + "</span>" : "";
-    return '<a class="tarjeta" href="' + urlProducto(m) + '">' +
+    return '<div class="tarjeta" data-id="' + m.id + '"><a class="tarjeta-link" href="' + urlProducto(m) + '">' +
       (opts.tag ? '<span class="tarjeta-tag">' + esc(opts.tag) + "</span>" : "") +
-      '<div class="tarjeta-img"><img loading="lazy" src="' + BASE + "/" + v.img + '" alt="Reloj Casio ' + esc(m.ref) + '">' +
+      '<div class="tarjeta-img"><img class="pri" loading="lazy" src="' + BASE + "/" + v.img + '" alt="Reloj Casio ' + esc(m.ref) + '">' +
       (vida(m) ? '<img class="alt" loading="lazy" src="' + BASE + "/" + vida(m) + '" alt="">' : "") + "</div>" +
       '<div class="tarjeta-cuerpo"><span class="tarjeta-linea">' + esc(m.linea) + " · " + esc(m.genero) + "</span>" +
       '<span class="tarjeta-nombre">Casio ' + esc(m.ref) + "</span>" + estrellas +
       '<span class="tarjeta-specs">' + fmtMm(m.ancho) + " mm · " + esc(m.correa) + " · " + WR[m.wr].corto + "</span>" +
       '<div class="tarjeta-pie"><span class="precio">' + (min !== max ? "<small>Desde</small>" : "") + precio(min) + "</span>" +
       '<span class="puntos" aria-label="' + cols.length + ' colores">' + cols.slice(0, 5).map(function (c) { return '<i class="punto" style="background:' + (COLORES[c] || "#ccc") + '" title="' + esc(c) + '"></i>'; }).join("") + "</span></div>" +
-      "</div></a>";
+      "</div></a>" +
+      /* Miniaturas de cada color: aparecen al pasar el cursor; pasar cambia la foto, tocar abre el producto en ese color */
+      '<div class="tira-wrap"><div class="tira">' + m.variantes.map(function (x) {
+        return '<a class="mini-btn" href="' + urlProducto(m, x.code) + '" data-cc="' + esc(x.code) + '" title="' + esc(x.color) + '" aria-label="Color ' + esc(x.color) + '"><img loading="lazy" src="' + BASE + "/" + x.img + '" alt=""></a>';
+      }).join("") + "</div></div></div>";
   }
+
+  document.addEventListener("mouseover", function (e) {
+    var b = e.target.closest && e.target.closest(".tira [data-cc]"); if (!b) return;
+    var card = b.closest(".tarjeta"), m = porId(card.dataset.id); if (!m) return;
+    var x = variante(m, b.dataset.cc);
+    card.querySelector("img.pri").src = BASE + "/" + x.img;
+    card.querySelector(".tarjeta-link").href = urlProducto(m, x.code);
+    card.querySelectorAll(".tira [data-cc]").forEach(function (o) { o.classList.toggle("activa", o === b); });
+  });
 
   function toast(msg) {
     var t = document.getElementById("toast"); if (!t) return;

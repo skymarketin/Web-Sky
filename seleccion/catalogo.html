@@ -173,7 +173,11 @@ window.SELECCION = [{"id":"mdv-107d","ref":"MDV-107D","genero":"Hombre","linea":
     card.querySelectorAll("[data-cc]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
   }
   app.addEventListener("mouseover", elegir);
-  app.addEventListener("click", elegir);
+  /* Tocar una miniatura abre la ficha de ese reloj en ese color */
+  app.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-cc]"); if (!b) return;
+    location.hash = b.closest(".tarjeta").dataset.id + "/" + encodeURIComponent(b.dataset.cc);
+  });
 
   function pintarLista() {
     document.title = "Elige tu reloj | Sky Relojes";
