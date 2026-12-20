@@ -18,10 +18,22 @@
 
   .galeria { display: grid; gap: 12px; }
   @media (min-width: 960px) { .galeria { position: sticky; top: 104px; grid-template-columns: 84px 1fr; } }
-  .principal { background: var(--blanco); border-radius: var(--radio); aspect-ratio: 4 / 5; display: grid; place-items: center; overflow: hidden; position: relative; transition: background .2s; }
-  .principal.con-foto { background: #0e0f0c; }
-  .principal img { width: 86%; height: 86%; object-fit: contain; transition: opacity .2s; }
-  .principal img.foto { width: 100%; height: 100%; object-fit: cover; }
+  .principal { background: var(--blanco); border-radius: var(--radio); aspect-ratio: 4 / 5; overflow: hidden; position: relative; }
+  .carrusel { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+  .carrusel::-webkit-scrollbar { display: none; }
+  .diapo { flex: 0 0 100%; height: 100%; scroll-snap-align: center; scroll-snap-stop: always; display: grid; place-items: center; background: var(--blanco); border: 0; padding: 0; cursor: zoom-in; }
+  .diapo.foto { background: #0e0f0c; }
+  .diapo img { width: 86%; height: 86%; object-fit: contain; }
+  .diapo.foto img { width: 100%; height: 100%; object-fit: cover; }
+  .puntos { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); display: flex; gap: 6px; padding: 5px 8px; border-radius: 20px; background: rgba(14, 15, 12, .4); pointer-events: none; }
+  .puntos i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, .45); transition: background .2s; }
+  .puntos i.on { background: #fff; }
+  .puntos[hidden] { display: none; }
+  .ampliar { position: absolute; right: 12px; bottom: 12px; width: 34px; height: 34px; border-radius: 50%; background: rgba(14, 15, 12, .4); color: #fff; display: grid; place-items: center; pointer-events: none; }
+  .ampliar svg { width: 18px; height: 18px; }
+  .flecha { display: none; position: absolute; top: 50%; width: 40px; height: 40px; margin-top: -20px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .9); box-shadow: 0 2px 10px rgba(0, 0, 0, .15); font-size: 24px; line-height: 1; color: var(--tinta); cursor: pointer; }
+  .flecha.ant { left: 12px; } .flecha.sig { right: 12px; }
+  @media (hover: hover) { .principal:hover .flecha:not([hidden]) { display: grid; place-items: center; } }
   .miniaturas img.foto { width: 100%; height: 100%; object-fit: cover; border-radius: 3px; }
   .miniaturas button { overflow: hidden; }
   .miniaturas { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
@@ -93,6 +105,7 @@
   .no-encontrado { text-align: center; padding: 80px 16px; }
 </style>
 <script src="/relojes/js/fotos.js"></script>
+<script src="/relojes/js/visor.js" defer></script>
 </head>
 <body>
 <div id="cabecera"></div>
@@ -145,7 +158,7 @@
   app.innerHTML =
     '<nav class="migas" aria-label="Ruta"><a href="/relojes">Inicio</a><span>/</span><a href="/relojes/catalogo?g=' + m.genero + '">' + m.genero + '</a><span>/</span><span>' + esc(m.ref) + "</span></nav>" +
     '<div class="ficha">' +
-      '<div class="galeria"><div class="principal"><span class="sello-original">Original Casio</span><img id="imgPrincipal" src="" alt=""></div><div class="miniaturas" id="miniaturas"></div></div>' +
+      '<div class="galeria"><div class="principal"><div class="carrusel" id="carrusel"></div><span class="sello-original">Original Casio</span><div class="puntos" id="puntos"></div><span class="ampliar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2M11 8.5v5M8.5 11h5"/></svg></span><button type="button" class="flecha ant" id="fAnt" aria-label="Foto anterior">‹</button><button type="button" class="flecha sig" id="fSig" aria-label="Foto siguiente">›</button></div><div class="miniaturas" id="miniaturas"></div></div>' +
       '<div class="info">' +
         '<span class="linea">' + esc(m.linea) + " · " + esc(m.genero) + "</span>" +
         "<h1>Casio " + esc(m.ref) + "</h1>" +
@@ -197,21 +210,49 @@
       "</div>" +
     "</div>";
 
-  /* Galería y variantes */
-  function mostrar(src, esFoto) {
-    var img = document.getElementById("imgPrincipal");
-    img.src = skyFoto(src, 1000);
-    img.alt = "Reloj Casio " + m.ref + " color " + v.color + (esFoto ? " puesto" : "");
-    img.classList.toggle("foto", !!esFoto);
-    img.parentElement.classList.toggle("con-foto", !!esFoto);
-    document.querySelectorAll("[data-img]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.img === src)); });
+  /* Galería: se desliza con el dedo, miniaturas y puntos siguen la foto, tocarla la abre en grande (visor.js) */
+  var imgs = [], actual = 0;
+  var carrusel = document.getElementById("carrusel");
+  function irA(i, suave) {
+    i = Math.max(0, Math.min(imgs.length - 1, i));
+    carrusel.scrollTo({ left: i * carrusel.clientWidth, behavior: suave ? "smooth" : "auto" });
+    marcar(i);
   }
+  function marcar(i) {
+    actual = i;
+    document.querySelectorAll("#miniaturas [data-i]").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.i === i)); });
+    document.querySelectorAll("#puntos i").forEach(function (p, k) { p.classList.toggle("on", k === i); });
+    document.getElementById("fAnt").hidden = i === 0;
+    document.getElementById("fSig").hidden = i >= imgs.length - 1;
+  }
+  var rafScroll = 0;
+  carrusel.addEventListener("scroll", function () {
+    cancelAnimationFrame(rafScroll);
+    rafScroll = requestAnimationFrame(function () {
+      var i = Math.round(carrusel.scrollLeft / carrusel.clientWidth);
+      if (i !== actual) marcar(i);
+    });
+  }, { passive: true });
+  carrusel.addEventListener("click", function (e) {
+    var d = e.target.closest("[data-zoom]"); if (!d || !window.SkyVisor) return;
+    SkyVisor.abrir(imgs.map(function (s, k) { return { src: skyFoto(s, 1000), alt: "Reloj Casio " + m.ref + " color " + v.color + (k > 0 ? " puesto" : "") }; }), +d.dataset.zoom, function (i) { irA(i, false); });
+  });
+  document.getElementById("fAnt").addEventListener("click", function () { irA(actual - 1, true); });
+  document.getElementById("fSig").addEventListener("click", function () { irA(actual + 1, true); });
+  window.addEventListener("resize", function () { irA(actual, false); });
   function pintarGaleria() {
-    var imgs = [v.img].concat(v.fotos || []);
+    imgs = [v.img].concat(v.fotos || []);
+    var alt = "Reloj Casio " + m.ref + " color " + v.color;
+    carrusel.innerHTML = imgs.map(function (s, i) {
+      return '<button type="button" class="diapo' + (i > 0 ? " foto" : "") + '" data-zoom="' + i + '" aria-label="Ampliar foto ' + (i + 1) + '"><img src="' + skyFoto(s, 1000) + '" alt="' + esc(alt + (i > 0 ? " puesto" : "")) + '"' + (i > 0 ? ' loading="lazy"' : "") + ' decoding="async" draggable="false"></button>';
+    }).join("");
+    document.getElementById("puntos").innerHTML = imgs.length > 1 ? imgs.map(function () { return "<i></i>"; }).join("") : "";
+    document.getElementById("puntos").hidden = imgs.length < 2;
     document.getElementById("miniaturas").innerHTML = imgs.length > 1 ? imgs.map(function (s, i) {
-      return '<button type="button" data-img="' + esc(s) + '" data-foto="' + (i > 0 ? 1 : 0) + '" aria-label="Ver foto ' + (i + 1) + '"><img src="' + skyFoto(s, 200) + '" alt=""' + (i > 0 ? ' class="foto"' : "") + "></button>";
+      return '<button type="button" data-i="' + i + '" aria-label="Ver foto ' + (i + 1) + '"><img src="' + skyFoto(s, 200) + '" alt=""' + (i > 0 ? ' class="foto"' : "") + "></button>";
     }).join("") : "";
-    mostrar(v.img, false);
+    carrusel.scrollLeft = 0;
+    marcar(0);
   }
   function pintarVariante() {
     pintarGaleria();
@@ -230,8 +271,8 @@
     return '<button class="var-btn" type="button" data-code="' + esc(x.code) + '" aria-label="Color ' + esc(x.color) + '"><img src="' + skyFoto(x.img, 200) + '" alt=""><span>' + esc(x.color) + "</span></button>";
   }).join("");
   document.querySelector(".ficha").addEventListener("click", function (e) {
-    var g = e.target.closest("[data-img]");
-    if (g) { mostrar(g.dataset.img, g.dataset.foto === "1"); return; }
+    var g = e.target.closest("#miniaturas [data-i]");
+    if (g) { irA(+g.dataset.i, true); return; }
     var b = e.target.closest("[data-code]"); if (!b) return;
     v = T.variante(m, b.dataset.code); pintarVariante();
   });
