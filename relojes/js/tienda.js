@@ -205,7 +205,7 @@
       pie.innerHTML = ""; return;
     }
     caja.innerHTML = ls.map(function (l, i) {
-      return '<div class="item"><a class="item-img" href="' + urlProducto(l.m, l.v.code) + '"><img src="' + BASE + "/" + l.v.img + '" alt="Casio ' + esc(l.m.ref) + " " + esc(l.v.color) + '"></a>' +
+      return '<div class="item"><a class="item-img" href="' + urlProducto(l.m, l.v.code) + '"><img src="' + skyFoto(l.v.img, 200) + '" alt="Casio ' + esc(l.m.ref) + " " + esc(l.v.color) + '"></a>' +
         '<div><div class="item-nombre">Casio ' + esc(l.m.ref) + '</div><div class="item-det">Ref. ' + esc(l.v.code) + "<br>Color: " + esc(l.v.color) + "<br>" + precio(l.v.precio) + "</div>" +
         '<div class="cantidad"><button data-menos="' + i + '" aria-label="Quitar uno">−</button><span>' + l.qty + '</span><button data-mas="' + i + '" aria-label="Agregar uno">+</button></div>' +
         '<button class="quitar" data-quitar="' + i + '" aria-label="Eliminar del carrito">' + ICO.basura + "</button></div>" +
@@ -261,8 +261,8 @@
     var estrellas = m.rating ? '<span class="estrellas"><span class="e">★★★★★</span>' + String(m.rating.valor).replace(".", ",") + "</span>" : "";
     return '<div class="tarjeta" data-id="' + m.id + '"><a class="tarjeta-link" href="' + urlProducto(m) + '">' +
       (opts.tag ? '<span class="tarjeta-tag">' + esc(opts.tag) + "</span>" : "") +
-      '<div class="tarjeta-img"><img class="pri" loading="lazy" src="' + BASE + "/" + v.img + '" alt="Reloj Casio ' + esc(m.ref) + '">' +
-      (vida(m) ? '<img class="alt" loading="lazy" src="' + BASE + "/" + vida(m) + '" alt="">' : "") + "</div>" +
+      '<div class="tarjeta-img"><img class="pri" loading="lazy" decoding="async" src="' + skyFoto(v.img, 600) + '" alt="Reloj Casio ' + esc(m.ref) + '">' +
+      (vida(m) ? '<img class="alt" loading="lazy" decoding="async" src="' + skyFoto(vida(m), 600) + '" alt="">' : "") + "</div>" +
       '<div class="tarjeta-cuerpo"><span class="tarjeta-linea">' + esc(m.linea) + " · " + esc(m.genero) + "</span>" +
       '<span class="tarjeta-nombre">Casio ' + esc(m.ref) + "</span>" + estrellas +
       '<span class="tarjeta-specs">' + fmtMm(m.ancho) + " mm · " + esc(m.correa) + " · " + WR[m.wr].corto + "</span>" +
@@ -271,7 +271,7 @@
       "</div></a>" +
       /* Miniaturas de cada color: aparecen al pasar el cursor; pasar cambia la foto, tocar abre el producto en ese color */
       '<div class="tira-wrap"><div class="tira">' + m.variantes.map(function (x) {
-        return '<a class="mini-btn" href="' + urlProducto(m, x.code) + '" data-cc="' + esc(x.code) + '" title="' + esc(x.color) + '" aria-label="Color ' + esc(x.color) + '"><img loading="lazy" src="' + BASE + "/" + x.img + '" alt=""></a>';
+        return '<a class="mini-btn" href="' + urlProducto(m, x.code) + '" data-cc="' + esc(x.code) + '" title="' + esc(x.color) + '" aria-label="Color ' + esc(x.color) + '"><img loading="lazy" decoding="async" src="' + skyFoto(x.img, 200) + '" alt=""></a>';
       }).join("") + "</div></div></div>";
   }
 
@@ -279,7 +279,7 @@
     var b = e.target.closest && e.target.closest(".tira [data-cc]"); if (!b) return;
     var card = b.closest(".tarjeta"), m = porId(card.dataset.id); if (!m) return;
     var x = variante(m, b.dataset.cc);
-    card.querySelector("img.pri").src = BASE + "/" + x.img;
+    card.querySelector("img.pri").src = skyFoto(x.img, 600);
     card.querySelector(".tarjeta-link").href = urlProducto(m, x.code);
     card.querySelectorAll(".tira [data-cc]").forEach(function (o) { o.classList.toggle("activa", o === b); });
   });

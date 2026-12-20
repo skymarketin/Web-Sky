@@ -92,6 +92,7 @@
   .rating-fuente .num { font: 700 56px/1 var(--t-titulo); }
   .no-encontrado { text-align: center; padding: 80px 16px; }
 </style>
+<script src="/relojes/js/fotos.js"></script>
 </head>
 <body>
 <div id="cabecera"></div>
@@ -199,7 +200,7 @@
   /* Galería y variantes */
   function mostrar(src, esFoto) {
     var img = document.getElementById("imgPrincipal");
-    img.src = T.BASE + "/" + src;
+    img.src = skyFoto(src, 1000);
     img.alt = "Reloj Casio " + m.ref + " color " + v.color + (esFoto ? " puesto" : "");
     img.classList.toggle("foto", !!esFoto);
     img.parentElement.classList.toggle("con-foto", !!esFoto);
@@ -208,7 +209,7 @@
   function pintarGaleria() {
     var imgs = [v.img].concat(v.fotos || []);
     document.getElementById("miniaturas").innerHTML = imgs.length > 1 ? imgs.map(function (s, i) {
-      return '<button type="button" data-img="' + esc(s) + '" data-foto="' + (i > 0 ? 1 : 0) + '" aria-label="Ver foto ' + (i + 1) + '"><img src="' + T.BASE + "/" + s + '" alt=""' + (i > 0 ? ' class="foto"' : "") + "></button>";
+      return '<button type="button" data-img="' + esc(s) + '" data-foto="' + (i > 0 ? 1 : 0) + '" aria-label="Ver foto ' + (i + 1) + '"><img src="' + skyFoto(s, 200) + '" alt=""' + (i > 0 ? ' class="foto"' : "") + "></button>";
     }).join("") : "";
     mostrar(v.img, false);
   }
@@ -226,7 +227,7 @@
     history.replaceState(null, "", location.pathname + "?id=" + m.id + "&color=" + encodeURIComponent(v.code));
   }
   document.getElementById("variantes").innerHTML = m.variantes.map(function (x) {
-    return '<button class="var-btn" type="button" data-code="' + esc(x.code) + '" aria-label="Color ' + esc(x.color) + '"><img src="' + T.BASE + "/" + x.img + '" alt=""><span>' + esc(x.color) + "</span></button>";
+    return '<button class="var-btn" type="button" data-code="' + esc(x.code) + '" aria-label="Color ' + esc(x.color) + '"><img src="' + skyFoto(x.img, 200) + '" alt=""><span>' + esc(x.color) + "</span></button>";
   }).join("");
   document.querySelector(".ficha").addEventListener("click", function (e) {
     var g = e.target.closest("[data-img]");

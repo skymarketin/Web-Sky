@@ -95,6 +95,7 @@
   .veredicto strong { color: var(--laton-claro); }
   .otros { padding-top: 24px; padding-bottom: 72px; }
 </style>
+<script src="/relojes/js/fotos.js"></script>
 </head>
 <body>
 <div class="anuncio">Relojes Casio <strong>originales</strong></div>
@@ -152,10 +153,10 @@ window.SELECCION = [{"id":"mdv-107d","ref":"MDV-107D","genero":"Hombre","linea":
   function tarjeta(m) {
     var v = m.variantes[0], alt = (v.fotos && v.fotos[0]) || "", href = "#" + m.id + "/" + encodeURIComponent(v.code);
     return '<div class="tarjeta" data-id="' + m.id + '">' +
-      '<div class="media"><a class="tarjeta-img" href="' + href + '"><img class="pri" loading="lazy" src="' + BASE + "/" + v.img + '" alt="Reloj Casio ' + esc(m.ref) + " " + esc(v.color) + '">' +
-      (alt ? '<img class="alt" loading="lazy" src="' + BASE + "/" + alt + '" alt="">' : "") + "</a>" +
+      '<div class="media"><a class="tarjeta-img" href="' + href + '"><img class="pri" loading="lazy" decoding="async" src="' + skyFoto(v.img, 600) + '" alt="Reloj Casio ' + esc(m.ref) + " " + esc(v.color) + '">' +
+      (alt ? '<img class="alt" loading="lazy" decoding="async" src="' + skyFoto(alt, 600) + '" alt="">' : "") + "</a>" +
       '<div class="tira">' + m.variantes.map(function (x, i) {
-        return '<button class="mini-btn" type="button" data-cc="' + esc(x.code) + '" aria-pressed="' + (i === 0) + '" title="' + esc(x.color) + '" aria-label="Color ' + esc(x.color) + '"><img loading="lazy" src="' + BASE + "/" + x.img + '" alt=""></button>';
+        return '<button class="mini-btn" type="button" data-cc="' + esc(x.code) + '" aria-pressed="' + (i === 0) + '" title="' + esc(x.color) + '" aria-label="Color ' + esc(x.color) + '"><img loading="lazy" decoding="async" src="' + skyFoto(x.img, 200) + '" alt=""></button>';
       }).join("") + "</div></div>" +
       '<a class="tarjeta-cuerpo" href="' + href + '"><span class="tarjeta-linea">' + esc(m.linea) + " · " + esc(m.genero) + "</span>" +
       '<span class="tarjeta-nombre">Casio ' + esc(m.ref) + "</span>" +
@@ -166,9 +167,9 @@ window.SELECCION = [{"id":"mdv-107d","ref":"MDV-107D","genero":"Hombre","linea":
     var b = e.target.closest("[data-cc]"); if (!b) return;
     var card = b.closest(".tarjeta"), m = porId(card.dataset.id), v = variante(m, b.dataset.cc);
     var pri = card.querySelector("img.pri"), alt = card.querySelector("img.alt"), foto = (v.fotos && v.fotos[0]) || "";
-    pri.src = BASE + "/" + v.img; pri.alt = "Reloj Casio " + m.ref + " " + v.color;
+    pri.src = skyFoto(v.img, 600); pri.alt = "Reloj Casio " + m.ref + " " + v.color;
     if (alt) alt.remove();
-    if (foto) { var n = document.createElement("img"); n.className = "alt"; n.alt = ""; n.src = BASE + "/" + foto; card.querySelector(".tarjeta-img").appendChild(n); }
+    if (foto) { var n = document.createElement("img"); n.className = "alt"; n.alt = ""; n.src = skyFoto(foto, 600); card.querySelector(".tarjeta-img").appendChild(n); }
     card.querySelectorAll("a").forEach(function (a) { a.href = "#" + m.id + "/" + encodeURIComponent(v.code); });
     card.querySelectorAll("[data-cc]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
   }
@@ -245,7 +246,7 @@ window.SELECCION = [{"id":"mdv-107d","ref":"MDV-107D","genero":"Hombre","linea":
 
     function mostrar(src, esFoto) {
       var img = document.getElementById("imgPrincipal");
-      img.src = BASE + "/" + src;
+      img.src = skyFoto(src, 1000);
       img.alt = "Reloj Casio " + m.ref + " color " + v.color + (esFoto ? " puesto" : "");
       img.classList.toggle("foto", !!esFoto);
       img.parentElement.classList.toggle("con-foto", !!esFoto);
@@ -254,7 +255,7 @@ window.SELECCION = [{"id":"mdv-107d","ref":"MDV-107D","genero":"Hombre","linea":
     function pintarVariante() {
       var imgs = [v.img].concat(v.fotos || []);
       document.getElementById("miniaturas").innerHTML = imgs.length > 1 ? imgs.map(function (s, i) {
-        return '<button type="button" data-img="' + esc(s) + '" data-foto="' + (i > 0 ? 1 : 0) + '" aria-label="Ver foto ' + (i + 1) + '"><img src="' + BASE + "/" + s + '" alt=""' + (i > 0 ? ' class="foto"' : "") + "></button>";
+        return '<button type="button" data-img="' + esc(s) + '" data-foto="' + (i > 0 ? 1 : 0) + '" aria-label="Ver foto ' + (i + 1) + '"><img src="' + skyFoto(s, 200) + '" alt=""' + (i > 0 ? ' class="foto"' : "") + "></button>";
       }).join("") : "";
       mostrar(v.img, false);
       document.getElementById("refVar").textContent = v.code;
@@ -267,7 +268,7 @@ window.SELECCION = [{"id":"mdv-107d","ref":"MDV-107D","genero":"Hombre","linea":
       history.replaceState(null, "", location.pathname + "#" + m.id + "/" + encodeURIComponent(v.code));
     }
     document.getElementById("variantes").innerHTML = m.variantes.map(function (x) {
-      return '<button class="var-btn" type="button" data-code="' + esc(x.code) + '" aria-label="Color ' + esc(x.color) + '"><img src="' + BASE + "/" + x.img + '" alt=""><span>' + esc(x.color) + "</span></button>";
+      return '<button class="var-btn" type="button" data-code="' + esc(x.code) + '" aria-label="Color ' + esc(x.color) + '"><img src="' + skyFoto(x.img, 200) + '" alt=""><span>' + esc(x.color) + "</span></button>";
     }).join("");
     document.querySelector(".ficha").addEventListener("click", function (e) {
       var g = e.target.closest("[data-img]");

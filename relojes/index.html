@@ -131,6 +131,7 @@
   .faq details[open] summary::after { transform: rotate(45deg); }
   .faq details p { margin: 0 0 22px; color: var(--gris); }
 </style>
+<script src="/relojes/js/fotos.js"></script>
 </head>
 <body>
 <div id="cabecera"></div>
@@ -138,7 +139,9 @@
 <main>
   <section class="hero">
     <picture class="hero-fondo">
+      <source media="(max-width: 699px)" type="image/webp" srcset="/relojes/img/opt/hero-relojes-movil.jpg.700.webp 700w, /relojes/img/opt/hero-relojes-movil.jpg.1000.webp 1000w" sizes="100vw">
       <source media="(max-width: 699px)" srcset="/relojes/img/hero-relojes-movil.jpg">
+      <source type="image/webp" srcset="/relojes/img/opt/hero-relojes.jpg.1200.webp 1200w, /relojes/img/opt/hero-relojes.jpg.1800.webp 1800w, /relojes/img/opt/hero-relojes.jpg.2400.webp 2400w" sizes="(min-width: 1024px) 75vw, 100vw">
       <img src="/relojes/img/hero-relojes.jpg" alt="Tres relojes Casio: uno deportivo verde, uno dorado y uno de esfera verde" fetchpriority="high">
     </picture>
     <div class="hero-in">
@@ -181,8 +184,8 @@
   <section class="seccion" style="padding-top:0">
     <div class="contenedor">
       <div class="cats">
-        <a class="cat foto" href="/relojes/catalogo?g=Hombre"><img src="/relojes/img/vida/mtp-e735gl-1avdf-1.jpg" alt="Reloj Casio dorado con correa de cuero puesto en la muñeca"><h3>Hombre</h3><span>Ver todos →</span></a>
-        <a class="cat foto" href="/relojes/catalogo?g=Mujer"><img src="/relojes/img/vida/ltp-1215a-1a2df-1.jpg" alt="Reloj Casio de mujer en acero puesto en la muñeca"><h3>Mujer</h3><span>Ver todos →</span></a>
+        <a class="cat foto" href="/relojes/catalogo?g=Hombre"><img loading="lazy" decoding="async" src="/relojes/img/opt/vida/mtp-e735gl-1avdf-1.jpg.1000.webp" alt="Reloj Casio dorado con correa de cuero puesto en la muñeca"><h3>Hombre</h3><span>Ver todos →</span></a>
+        <a class="cat foto" href="/relojes/catalogo?g=Mujer"><img loading="lazy" decoding="async" src="/relojes/img/opt/vida/ltp-1215a-1a2df-1.jpg.1000.webp" alt="Reloj Casio de mujer en acero puesto en la muñeca"><h3>Mujer</h3><span>Ver todos →</span></a>
       </div>
     </div>
   </section>
