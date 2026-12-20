@@ -13,7 +13,7 @@
   function crear() {
     var css = document.createElement("style");
     css.textContent =
-      ".visor{position:fixed;inset:0;z-index:200;background:rgba(14,15,12,.97);touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}" +
+      ".visor{position:fixed;inset:0;z-index:200;background:#0e0f0c;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}" +
       ".visor[hidden]{display:none}" +
       ".visor-pista{display:flex;height:100%;will-change:transform}" +
       ".visor-diapo{flex:0 0 100%;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden}" +
