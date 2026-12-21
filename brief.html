@@ -148,7 +148,7 @@
     let P = [], R = {}, marca = '', pos = -1, max = 0, completo = false, borr = leerLS(kB, {}), cola = leerLS(kC, []), enviando = false;
 
     // ---------- Guardado: cada respuesta va a una cola que se manda en orden; si no hay internet, reintenta ----------
-    function estado(txt, malo) { const e = $('#estado'); e.hidden = false; e.classList.toggle('malo', !!malo); $('#estadoTxt').textContent = txt; }
+    function estado(txt, malo) { if (prueba) return; const e = $('#estado'); e.hidden = false; e.classList.toggle('malo', !!malo); $('#estadoTxt').textContent = txt; }
     async function vaciarCola() {
       if (enviando || !cola.length) return;
       enviando = true; estado('Guardando…');
@@ -165,7 +165,7 @@
       }
       enviando = false; estado('Guardado ✓');
     }
-    function enviar(q, v) { if (prueba) return estado('Vista previa: no se guarda'); cola = cola.filter(x => x.q !== q); cola.push({ q, v }); guardarLS(kC, cola); vaciarCola(); }
+    function enviar(q, v) { if (prueba) return; cola = cola.filter(x => x.q !== q); cola.push({ q, v }); guardarLS(kC, cola); vaciarCola(); }
     addEventListener('online', vaciarCola);
 
     // ---------- Valores ----------
