@@ -97,7 +97,7 @@ window.RELOJES = [
     "fotos": [
      "img/vida/mtp-v004d-1b2udf-1.jpg"
     ],
-    "stock": 4
+    "agotado": true
    },
    {
     "code": "MTP-V004D-2BUDF",
@@ -169,7 +169,7 @@ window.RELOJES = [
     "precio": 192600,
     "img": "img/mtp-v006d-1b2udf.jpg",
     "fotos": [],
-    "stock": 6
+    "agotado": true
    },
    {
     "code": "MTP-V006D-2BUDF",
@@ -179,7 +179,7 @@ window.RELOJES = [
     "fotos": [
      "img/vida/mtp-v006d-2budf-1.jpg"
     ],
-    "stock": 12
+    "agotado": true
    },
    {
     "code": "MTP-V006D-7B2UDF",
@@ -193,7 +193,7 @@ window.RELOJES = [
      "img/vida/mtp-v006d-7b2udf-4.jpg",
      "img/vida/mtp-v006d-7b2udf-5.jpg"
     ],
-    "stock": 12
+    "agotado": true
    }
   ]
  },
@@ -234,7 +234,7 @@ window.RELOJES = [
     "fotos": [
      "img/vida/mtp-v005l-1b4udf-1.jpg"
     ],
-    "stock": 7
+    "agotado": true
    },
    {
     "code": "MTP-V005L-2B4UDF",
@@ -291,7 +291,7 @@ window.RELOJES = [
     "precio": 146700,
     "img": "img/mtp-v001gl-1budf.jpg",
     "fotos": [],
-    "stock": 4
+    "stock": 2
    },
    {
     "code": "MTP-V001GL-7BUDF",
@@ -313,7 +313,7 @@ window.RELOJES = [
      "img/vida/mtp-v001gl-9budf-1.jpg",
      "img/vida/mtp-v001gl-9budf-2.jpg"
     ],
-    "stock": 8
+    "agotado": true
    }
   ]
  },
@@ -353,7 +353,7 @@ window.RELOJES = [
      "img/vida/mtp-vt01l-1budf-2.jpg",
      "img/vida/mtp-vt01l-1budf-3.jpg"
     ],
-    "stock": 6
+    "agotado": true
    },
    {
     "code": "MTP-VT01L-2BUDF",
@@ -361,7 +361,7 @@ window.RELOJES = [
     "precio": 219600,
     "img": "img/mtp-vt01l-2budf.jpg",
     "fotos": [],
-    "stock": 5
+    "agotado": true
    },
    {
     "code": "MTP-VT01L-3BUDF",
@@ -385,7 +385,7 @@ window.RELOJES = [
      "img/vida/mtp-vt01l-7b1udf-2.jpg",
      "img/vida/mtp-vt01l-7b1udf-3.jpg"
     ],
-    "stock": 46
+    "stock": 40
    },
    {
     "code": "MTP-VT01L-7B2UDF",
@@ -393,7 +393,7 @@ window.RELOJES = [
     "precio": 220000,
     "img": "img/mtp-vt01l-7b2udf.jpg",
     "fotos": [],
-    "stock": 3
+    "agotado": true
    }
   ]
  },
@@ -440,7 +440,7 @@ window.RELOJES = [
     "precio": 347500,
     "img": "img/mtp-v300d-2audf.jpg",
     "fotos": [],
-    "stock": 20
+    "stock": 11
    },
    {
     "code": "MTP-V300D-7AUDF",
@@ -456,7 +456,7 @@ window.RELOJES = [
     "precio": 442500,
     "img": "img/mtp-v300b-1audf.jpg",
     "fotos": [],
-    "stock": 10
+    "agotado": true
    }
   ]
  },
@@ -512,7 +512,7 @@ window.RELOJES = [
      "img/vida/mtp-1381d-7avdf-1.jpg",
      "img/vida/mtp-1381d-7avdf-2.jpg"
     ],
-    "stock": 3
+    "agotado": true
    },
    {
     "code": "MTP-1381D-2AVDF",
@@ -522,7 +522,7 @@ window.RELOJES = [
     "fotos": [
      "img/vida/mtp-1381d-2avdf-1.jpg"
     ],
-    "stock": 7
+    "stock": 1
    }
   ]
  },
@@ -617,7 +617,7 @@ window.RELOJES = [
      "img/vida/ef-539d-1a2vudf-2.jpg",
      "img/vida/ef-539d-1a2vudf-3.jpg"
     ],
-    "stock": 20
+    "stock": 9
    },
    {
     "code": "EF-539D-1A5VUDF",
@@ -629,7 +629,7 @@ window.RELOJES = [
      "img/vida/ef-539d-1a5vudf-2.jpg",
      "img/vida/ef-539d-1a5vudf-3.jpg"
     ],
-    "stock": 12
+    "agotado": true
    }
   ]
  },
@@ -680,7 +680,7 @@ window.RELOJES = [
     "fotos": [
      "img/vida/mdv-107d-1a2vdf-1.jpg"
     ],
-    "stock": 14
+    "stock": 13
    },
    {
     "code": "MDV-107D-1A3VDF",
@@ -690,7 +690,7 @@ window.RELOJES = [
     "fotos": [
      "img/vida/mdv-107d-1a3vdf-1.jpg"
     ],
-    "stock": 11
+    "stock": 10
    },
    {
     "code": "MDV-107D-7AVDF",
@@ -698,7 +698,7 @@ window.RELOJES = [
     "precio": 609700,
     "img": "img/mdv-107d-7avdf.jpg",
     "fotos": [],
-    "stock": 1
+    "agotado": true
    },
    {
     "code": "MDV-107D-8AVDF",
@@ -706,7 +706,7 @@ window.RELOJES = [
     "precio": 609700,
     "img": "img/mdv-107d-8avdf.jpg",
     "fotos": [],
-    "stock": 2
+    "stock": 1
    }
   ]
  },
@@ -746,7 +746,7 @@ window.RELOJES = [
     "precio": 377000,
     "img": "img/mtp-1302da-3avdf.jpg",
     "fotos": [],
-    "stock": 8
+    "agotado": true
    },
    {
     "code": "MTP-1302DA-2A1VDF",
@@ -754,7 +754,7 @@ window.RELOJES = [
     "precio": 377000,
     "img": "img/mtp-1302da-2a1vdf.jpg",
     "fotos": [],
-    "stock": 5
+    "agotado": true
    },
    {
     "code": "MTP-1302DA-7AVDF",
@@ -762,7 +762,7 @@ window.RELOJES = [
     "precio": 377000,
     "img": "img/mtp-1302da-7avdf.jpg",
     "fotos": [],
-    "stock": 6
+    "agotado": true
    }
   ]
  },
@@ -805,7 +805,7 @@ window.RELOJES = [
      "img/vida/mtp-1170n-9ardf-1.jpg",
      "img/vida/mtp-1170n-9ardf-3.jpg"
     ],
-    "stock": 1
+    "agotado": true
    },
    {
     "code": "MTP-1170N-7ARDF",
@@ -817,7 +817,7 @@ window.RELOJES = [
      "img/vida/mtp-1170n-7ardf-2.jpg",
      "img/vida/mtp-1170n-7ardf-3.jpg"
     ],
-    "stock": 27
+    "stock": 17
    }
   ]
  },
@@ -861,7 +861,7 @@ window.RELOJES = [
      "img/vida/ltp-v002d-1audf-2.jpg",
      "img/vida/ltp-v002d-1audf-3.jpg"
     ],
-    "stock": 9
+    "agotado": true
    },
    {
     "code": "LTP-V002D-1B3UDF",
@@ -869,7 +869,7 @@ window.RELOJES = [
     "precio": 184400,
     "img": "img/ltp-v002d-1b3udf.jpg",
     "fotos": [],
-    "stock": 9
+    "agotado": true
    },
    {
     "code": "LTP-V002D-2B3UDF",
@@ -888,7 +888,7 @@ window.RELOJES = [
     "precio": 184400,
     "img": "img/ltp-v002d-4budf.webp",
     "fotos": [],
-    "stock": 6
+    "agotado": true
    },
    {
     "code": "LTP-V002D-7AUDF",
@@ -898,7 +898,7 @@ window.RELOJES = [
     "fotos": [
      "img/vida/ltp-v002d-7audf-1.jpg"
     ],
-    "stock": 19
+    "agotado": true
    }
   ]
  },
@@ -936,7 +936,7 @@ window.RELOJES = [
     "fotos": [
      "img/vida/ltp-vt01d-1budf-1.jpg"
     ],
-    "stock": 18
+    "stock": 6
    },
    {
     "code": "LTP-VT01D-2B2UDF",
@@ -944,7 +944,7 @@ window.RELOJES = [
     "precio": 237700,
     "img": "img/ltp-vt01d-2b2udf.jpg",
     "fotos": [],
-    "stock": 10
+    "agotado": true
    },
    {
     "code": "LTP-VT01D-2BUDF",
@@ -954,7 +954,7 @@ window.RELOJES = [
     "fotos": [
      "img/vida/ltp-vt01d-2budf-1.jpg"
     ],
-    "stock": 1
+    "agotado": true
    },
    {
     "code": "LTP-VT01D-4B2UDF",
@@ -962,7 +962,7 @@ window.RELOJES = [
     "precio": 237700,
     "img": "img/ltp-vt01d-4b2udf.jpg",
     "fotos": [],
-    "stock": 10
+    "agotado": true
    },
    {
     "code": "LTP-VT01D-7BUDF",
@@ -1012,7 +1012,7 @@ window.RELOJES = [
      "img/vida/ltp-vt01g-1budf-2.jpg",
      "img/vida/ltp-vt01g-1budf-3.jpg"
     ],
-    "stock": 5
+    "agotado": true
    },
    {
     "code": "LTP-VT01G-2BUDF",
@@ -1020,7 +1020,7 @@ window.RELOJES = [
     "precio": 312200,
     "img": "img/ltp-vt01g-2budf.jpg",
     "fotos": [],
-    "stock": 5
+    "stock": 1
    },
    {
     "code": "LTP-VT01G-4BUDF",
@@ -1028,7 +1028,7 @@ window.RELOJES = [
     "precio": 312200,
     "img": "img/ltp-vt01g-4budf.jpg",
     "fotos": [],
-    "stock": 2
+    "agotado": true
    },
    {
     "code": "LTP-VT01G-9BUDF",
@@ -1039,7 +1039,7 @@ window.RELOJES = [
      "img/vida/ltp-vt01g-9budf-1.jpg",
      "img/vida/ltp-vt01g-9budf-2.jpg"
     ],
-    "stock": 1
+    "agotado": true
    }
   ]
  },
@@ -1080,7 +1080,7 @@ window.RELOJES = [
      "img/vida/ltp-v006d-1b2udf-1.jpg",
      "img/vida/ltp-v006d-1b2udf-2.jpg"
     ],
-    "stock": 45
+    "stock": 42
    },
    {
     "code": "LTP-V006D-1BUDF",
@@ -1088,7 +1088,7 @@ window.RELOJES = [
     "precio": 192600,
     "img": "img/ltp-v006d-1budf.jpg",
     "fotos": [],
-    "stock": 6
+    "agotado": true
    },
    {
     "code": "LTP-V006D-2BUDF",
@@ -1098,7 +1098,7 @@ window.RELOJES = [
     "fotos": [
      "img/vida/ltp-v006d-2budf-1.jpg"
     ],
-    "stock": 8
+    "agotado": true
    },
    {
     "code": "LTP-V006D-4BUDF",
@@ -1110,7 +1110,7 @@ window.RELOJES = [
      "img/vida/ltp-v006d-4budf-2.jpg",
      "img/vida/ltp-v006d-4budf-3.jpg"
     ],
-    "stock": 10
+    "agotado": true
    },
    {
     "code": "LTP-V006D-7B2UDF",
@@ -1155,7 +1155,7 @@ window.RELOJES = [
     "precio": 192600,
     "img": "img/ltp-v004d-1b2udf.jpg",
     "fotos": [],
-    "stock": 11
+    "agotado": true
    },
    {
     "code": "LTP-V004D-2BUDF",
@@ -1212,7 +1212,7 @@ window.RELOJES = [
     "precio": 347500,
     "img": "img/ltp-v300d-1a2udf.jpg",
     "fotos": [],
-    "stock": 30
+    "stock": 2
    },
    {
     "code": "LTP-V300D-1AUDF",
@@ -1225,7 +1225,7 @@ window.RELOJES = [
      "img/vida/ltp-v300d-1audf-3.jpg",
      "img/vida/ltp-v300d-1audf-4.jpg"
     ],
-    "stock": 29
+    "stock": 12
    },
    {
     "code": "LTP-V300D-2A2UDF",
@@ -1235,7 +1235,7 @@ window.RELOJES = [
     "fotos": [
      "img/vida/ltp-v300d-2a2udf-1.jpg"
     ],
-    "stock": 32
+    "stock": 30
    },
    {
     "code": "LTP-V300D-4AUDF",
@@ -1243,7 +1243,7 @@ window.RELOJES = [
     "precio": 347500,
     "img": "img/ltp-v300d-4audf.webp",
     "fotos": [],
-    "stock": 4
+    "agotado": true
    },
    {
     "code": "LTP-V300D-7A2UDF",
@@ -1251,7 +1251,7 @@ window.RELOJES = [
     "precio": 347500,
     "img": "img/ltp-v300d-7a2udf.jpg",
     "fotos": [],
-    "stock": 5
+    "agotado": true
    }
   ]
  },
@@ -1290,7 +1290,7 @@ window.RELOJES = [
     "fotos": [
      "img/vida/ltp-1241d-1adf-1.jpg"
     ],
-    "stock": 9
+    "agotado": true
    },
    {
     "code": "LTP-1241D-2A2DF",
@@ -1298,7 +1298,7 @@ window.RELOJES = [
     "precio": 219600,
     "img": "img/ltp-1241d-2a2df.jpg",
     "fotos": [],
-    "stock": 7
+    "stock": 1
    },
    {
     "code": "LTP-1241D-3ADF",
@@ -1319,7 +1319,7 @@ window.RELOJES = [
     "fotos": [
      "img/vida/ltp-1241d-4a3df-1.jpg"
     ],
-    "stock": 9
+    "agotado": true
    },
    {
     "code": "LTP-1241D-7A2DF",
@@ -1329,7 +1329,7 @@ window.RELOJES = [
     "fotos": [
      "img/vida/ltp-1241d-7a2df-1.jpg"
     ],
-    "stock": 9
+    "agotado": true
    }
   ]
  },
@@ -1373,7 +1373,7 @@ window.RELOJES = [
      "img/vida/ltp-1183a-1adf-2.jpg",
      "img/vida/ltp-1183a-1adf-3.jpg"
     ],
-    "stock": 38
+    "stock": 23
    },
    {
     "code": "LTP-1183A-2ADF",
@@ -1391,7 +1391,7 @@ window.RELOJES = [
     "fotos": [
      "img/vida/ltp-1183a-7adf-1.jpg"
     ],
-    "stock": 6
+    "agotado": true
    }
   ]
  },
@@ -1443,7 +1443,7 @@ window.RELOJES = [
      "img/vida/ltp-1215a-1adf-1.jpg",
      "img/vida/ltp-1215a-1adf-2.jpg"
     ],
-    "stock": 8
+    "agotado": true
    },
    {
     "code": "LTP-1215A-2A2DF",
@@ -1455,7 +1455,7 @@ window.RELOJES = [
      "img/vida/ltp-1215a-2a2df-2.jpg",
      "img/vida/ltp-1215a-2a2df-3.jpg"
     ],
-    "stock": 14
+    "agotado": true
    },
    {
     "code": "LTP-1215A-7ADF",
@@ -1463,7 +1463,7 @@ window.RELOJES = [
     "precio": 196700,
     "img": "img/ltp-1215a-7adf.jpg",
     "fotos": [],
-    "stock": 2
+    "agotado": true
    }
   ]
  },
@@ -1512,7 +1512,7 @@ window.RELOJES = [
     "fotos": [
      "img/vida/ltp-v001gl-7budf-1.jpg"
     ],
-    "stock": 1
+    "agotado": true
    },
    {
     "code": "LTP-V001GL-9BUDF",
@@ -1520,7 +1520,7 @@ window.RELOJES = [
     "precio": 147000,
     "img": "img/ltp-v001gl-9budf.jpg",
     "fotos": [],
-    "stock": 1
+    "agotado": true
    }
   ]
  },
@@ -1564,7 +1564,7 @@ window.RELOJES = [
      "img/vida/mtp-1183g-7adf-1.jpg",
      "img/vida/mtp-1183g-7adf-2.jpg"
     ],
-    "stock": 7
+    "agotado": true
    }
   ]
  },
@@ -1605,7 +1605,7 @@ window.RELOJES = [
     "precio": 232700,
     "img": "img/mtp-1183a-7adf.jpg",
     "fotos": [],
-    "stock": 4
+    "agotado": true
    }
   ]
  },
@@ -1695,7 +1695,7 @@ window.RELOJES = [
      "img/vida/mtp-1302ds-1avdf-3.jpg",
      "img/vida/mtp-1302ds-1avdf-4.jpg"
     ],
-    "stock": 25
+    "stock": 21
    }
   ]
  },
@@ -1736,7 +1736,7 @@ window.RELOJES = [
     "precio": 274500,
     "img": "img/mtp-1308d-1avdf.jpg",
     "fotos": [],
-    "stock": 5
+    "agotado": true
    }
   ]
  },
@@ -1776,7 +1776,7 @@ window.RELOJES = [
     "precio": 253200,
     "img": "img/mtp-1303d-7avdf.jpg",
     "fotos": [],
-    "stock": 8
+    "agotado": true
    }
   ]
  },
@@ -1816,7 +1816,7 @@ window.RELOJES = [
     "precio": 369600,
     "img": "img/mtp-1303sg-7avdf.jpg",
     "fotos": [],
-    "stock": 8
+    "agotado": true
    }
   ]
  },
@@ -1862,7 +1862,7 @@ window.RELOJES = [
      "img/vida/mtp-v002g-1budf-3.jpg",
      "img/vida/mtp-v002g-1budf-4.jpg"
     ],
-    "stock": 6
+    "agotado": true
    }
   ]
  },
@@ -1902,7 +1902,7 @@ window.RELOJES = [
     "precio": 273700,
     "img": "img/mtp-1303dd-7avdf.jpg",
     "fotos": [],
-    "stock": 4
+    "agotado": true
    }
   ]
  },
@@ -1942,7 +1942,7 @@ window.RELOJES = [
     "precio": 231100,
     "img": "img/mtp-v001g-9budf.jpg",
     "fotos": [],
-    "stock": 1
+    "agotado": true
    }
   ]
  },
@@ -2001,7 +2001,7 @@ window.RELOJES = [
      "img/vida/mtp-v004g-9budf-3.jpg",
      "img/vida/mtp-v004g-9budf-4.jpg"
     ],
-    "stock": 13
+    "stock": 9
    }
   ]
  },
@@ -2044,7 +2044,7 @@ window.RELOJES = [
     "fotos": [
      "img/vida/mtp-v002gl-7b2udf-1.jpg"
     ],
-    "stock": 2
+    "agotado": true
    }
   ]
  },
@@ -2149,7 +2149,7 @@ window.RELOJES = [
      "img/vida/mtp-1370d-7a2vdf-3.jpg",
      "img/vida/mtp-1370d-7a2vdf-4.jpg"
     ],
-    "stock": 11
+    "agotado": true
    },
    {
     "code": "MTP-1370D-2A2VDF",
@@ -2157,7 +2157,7 @@ window.RELOJES = [
     "precio": 327800,
     "img": "img/mtp-1370d-2a2vdf.jpg",
     "fotos": [],
-    "stock": 7
+    "agotado": true
    }
   ]
  },
@@ -2202,7 +2202,7 @@ window.RELOJES = [
      "img/vida/mtp-v006g-1cudf-1.jpg",
      "img/vida/mtp-v006g-1cudf-2.jpg"
     ],
-    "stock": 8
+    "agotado": true
    }
   ]
  },
@@ -2247,7 +2247,7 @@ window.RELOJES = [
     "fotos": [
      "img/vida/mtp-1375d-3avdf-1.jpg"
     ],
-    "stock": 7
+    "agotado": true
    }
   ]
  },
@@ -2291,7 +2291,7 @@ window.RELOJES = [
     "fotos": [
      "img/vida/mtp-1370g-1avdf-1.jpg"
     ],
-    "stock": 39
+    "stock": 29
    }
   ]
  },
@@ -2333,7 +2333,7 @@ window.RELOJES = [
     "precio": 566300,
     "img": "img/mtp-1381gd-7avdf.jpg",
     "fotos": [],
-    "stock": 13
+    "agotado": true
    }
   ]
  },
@@ -2497,7 +2497,7 @@ window.RELOJES = [
     "precio": 435200,
     "img": "img/mtp-e600m-9bdf.jpg",
     "fotos": [],
-    "stock": 1
+    "agotado": true
    }
   ]
  },
@@ -2764,7 +2764,7 @@ window.RELOJES = [
      "img/vida/mtp-e735gl-1avdf-3.jpg",
      "img/vida/mtp-e735gl-1avdf-4.jpg"
     ],
-    "stock": 12
+    "stock": 11
    }
   ]
  },
@@ -2932,7 +2932,7 @@ window.RELOJES = [
      "img/vida/mtp-b220bl-1avdf-3.jpg",
      "img/vida/mtp-b220bl-1avdf-4.jpg"
     ],
-    "stock": 21
+    "stock": 10
    }
   ]
  },
@@ -2977,7 +2977,7 @@ window.RELOJES = [
      "img/vida/mtp-b190g-9bvdf-3.jpg",
      "img/vida/mtp-b190g-9bvdf-4.jpg"
     ],
-    "stock": 21
+    "stock": 5
    }
   ]
  },
@@ -3023,7 +3023,7 @@ window.RELOJES = [
      "img/vida/mtp-b195d-3avdf-3.jpg",
      "img/vida/mtp-b195d-3avdf-4.jpg"
     ],
-    "stock": 27
+    "stock": 11
    },
    {
     "code": "MTP-B195D-1AVDF",
@@ -3036,7 +3036,7 @@ window.RELOJES = [
      "img/vida/mtp-b195d-1avdf-3.jpg",
      "img/vida/mtp-b195d-1avdf-4.jpg"
     ],
-    "stock": 27
+    "stock": 7
    }
   ]
  },
@@ -3081,7 +3081,7 @@ window.RELOJES = [
      "img/vida/mtp-b215d-7avdf-3.jpg",
      "img/vida/mtp-b215d-7avdf-4.jpg"
     ],
-    "stock": 29
+    "stock": 27
    }
   ]
  },
@@ -3169,7 +3169,7 @@ window.RELOJES = [
      "img/vida/mtp-b145sg-1avdf-3.jpg",
      "img/vida/mtp-b145sg-1avdf-4.jpg"
     ],
-    "stock": 43
+    "stock": 42
    },
    {
     "code": "MTP-B145SG-7AVDF",
@@ -3180,7 +3180,7 @@ window.RELOJES = [
      "img/vida/mtp-b145sg-7avdf-1.jpg",
      "img/vida/mtp-b145sg-7avdf-2.jpg"
     ],
-    "stock": 21
+    "stock": 3
    }
   ]
  },
@@ -3221,7 +3221,7 @@ window.RELOJES = [
     "precio": 462600,
     "img": "img/mtp-b185d-1avdf.jpg",
     "fotos": [],
-    "stock": 11
+    "agotado": true
    }
   ]
  },
@@ -3273,7 +3273,7 @@ window.RELOJES = [
     "precio": 540100,
     "img": "img/mtp-b146g-9avdf.jpg",
     "fotos": [],
-    "stock": 38
+    "stock": 22
    }
   ]
  },
@@ -3314,7 +3314,7 @@ window.RELOJES = [
     "precio": 645800,
     "img": "img/mtp-b185g-9avdf.jpg",
     "fotos": [],
-    "stock": 13
+    "agotado": true
    }
   ]
  },
@@ -3423,7 +3423,7 @@ window.RELOJES = [
      "img/vida/mtp-b145d-9avdf-1.jpg",
      "img/vida/mtp-b145d-9avdf-2.jpg"
     ],
-    "stock": 45
+    "stock": 36
    }
   ]
  },
@@ -3469,7 +3469,7 @@ window.RELOJES = [
      "img/vida/mtp-b145g-9avdf-3.jpg",
      "img/vida/mtp-b145g-9avdf-4.jpg"
     ],
-    "stock": 9
+    "agotado": true
    }
   ]
  },
@@ -3549,7 +3549,7 @@ window.RELOJES = [
     "precio": 331100,
     "img": "img/mtp-vd03b-1audf.jpg",
     "fotos": [],
-    "stock": 3
+    "stock": 1
    },
    {
     "code": "MTP-VD03B-2AUDF",
@@ -3557,7 +3557,7 @@ window.RELOJES = [
     "precio": 330300,
     "img": "img/mtp-vd03b-2audf.jpg",
     "fotos": [],
-    "stock": 6
+    "stock": 4
    },
    {
     "code": "MTP-VD03B-3AUDF",
@@ -3570,7 +3570,7 @@ window.RELOJES = [
      "img/vida/mtp-vd03b-3audf-3.jpg",
      "img/vida/mtp-vd03b-3audf-4.jpg"
     ],
-    "stock": 9
+    "stock": 8
    }
   ]
  },
@@ -3613,7 +3613,7 @@ window.RELOJES = [
     "fotos": [
      "img/vida/mtp-vd01-3evudf-1.jpg"
     ],
-    "stock": 9
+    "agotado": true
    }
   ]
  },
@@ -3662,7 +3662,7 @@ window.RELOJES = [
     "precio": 260600,
     "img": "img/mtp-vd03d-2a2udf.jpg",
     "fotos": [],
-    "stock": 6
+    "agotado": true
    },
    {
     "code": "MTP-VD03D-3A1UDF",
@@ -3713,7 +3713,7 @@ window.RELOJES = [
     "fotos": [
      "img/vida/mtp-vd01d-3bvudf-1.jpg"
     ],
-    "stock": 1
+    "agotado": true
    }
   ]
  },
@@ -3844,7 +3844,7 @@ window.RELOJES = [
     "fotos": [
      "img/vida/mtp-vd03g-3audf-1.jpg"
     ],
-    "stock": 3
+    "stock": 1
    }
   ]
  },
@@ -3887,7 +3887,7 @@ window.RELOJES = [
     "fotos": [
      "img/vida/mtp-vd03l-1audf-1.jpg"
     ],
-    "stock": 3
+    "agotado": true
    }
   ]
  },
@@ -3929,7 +3929,7 @@ window.RELOJES = [
      "img/vida/mtp-vt01b-7budf-3.jpg",
      "img/vida/mtp-vt01b-7budf-4.jpg"
     ],
-    "stock": 11
+    "stock": 9
    }
   ]
  },
@@ -3970,7 +3970,7 @@ window.RELOJES = [
      "img/vida/mtp-vt01g-1budf-2.jpg",
      "img/vida/mtp-vt01g-1budf-3.jpg"
     ],
-    "stock": 30
+    "stock": 21
    }
   ]
  },
@@ -4007,7 +4007,7 @@ window.RELOJES = [
     "precio": 237700,
     "img": "img/mtp-vt01gl-3budf.jpg",
     "fotos": [],
-    "stock": 5
+    "stock": 3
    }
   ]
  },
@@ -4099,7 +4099,7 @@ window.RELOJES = [
      "img/vida/mtp-vt05l-1edf-3.jpg",
      "img/vida/mtp-vt05l-1edf-4.jpg"
     ],
-    "stock": 6
+    "agotado": true
    }
   ]
  },
@@ -4140,7 +4140,7 @@ window.RELOJES = [
     "precio": 489000,
     "img": "img/mts-115d-2a1vdf.jpg",
     "fotos": [],
-    "stock": 3
+    "stock": 1
    }
   ]
  },
@@ -4177,7 +4177,7 @@ window.RELOJES = [
     "precio": 116400,
     "img": "img/mw-240-1b2vdf.jpg",
     "fotos": [],
-    "stock": 8
+    "agotado": true
    },
    {
     "code": "MW-240-4BVDF",
@@ -4185,7 +4185,7 @@ window.RELOJES = [
     "precio": 116400,
     "img": "img/mw-240-4bvdf.jpg",
     "fotos": [],
-    "stock": 20
+    "agotado": true
    }
   ]
  },
@@ -4231,7 +4231,7 @@ window.RELOJES = [
     "precio": 249100,
     "img": "img/w-218hd-1avdf.jpg",
     "fotos": [],
-    "stock": 48
+    "stock": 24
    },
    {
     "code": "W-218HD-3AVDF",
@@ -4344,7 +4344,7 @@ window.RELOJES = [
     "precio": 442500,
     "img": "img/mtp-v300g-7audf.jpg",
     "fotos": [],
-    "stock": 23
+    "stock": 13
    }
   ]
  },
@@ -4385,7 +4385,7 @@ window.RELOJES = [
     "fotos": [
      "img/vida/lrw-200h-4e4vdf-1.jpg"
     ],
-    "stock": 3
+    "agotado": true
    },
    {
     "code": "LRW-200H-4BVDF",
@@ -4438,7 +4438,7 @@ window.RELOJES = [
     "fotos": [
      "img/vida/ltp-1094e-7ardf-1.jpg"
     ],
-    "stock": 7
+    "agotado": true
    }
   ]
  },
@@ -4477,7 +4477,7 @@ window.RELOJES = [
     "fotos": [
      "img/vida/ltp-1094q-7ardf-1.jpg"
     ],
-    "stock": 5
+    "agotado": true
    },
    {
     "code": "LTP-1094Q-7B4RDF",
@@ -4488,7 +4488,7 @@ window.RELOJES = [
      "img/vida/ltp-1094q-7b4rdf-1.jpg",
      "img/vida/ltp-1094q-7b4rdf-2.jpg"
     ],
-    "stock": 7
+    "agotado": true
    }
   ]
  },
@@ -4568,7 +4568,7 @@ window.RELOJES = [
      "img/vida/ltp-1129g-7ardf-4.jpg",
      "img/vida/ltp-1129g-7ardf-5.jpg"
     ],
-    "stock": 8
+    "agotado": true
    }
   ]
  },
@@ -4608,7 +4608,7 @@ window.RELOJES = [
     "precio": 291000,
     "img": "img/ltp-1130n-9brdf.jpg",
     "fotos": [],
-    "stock": 1
+    "agotado": true
    }
   ]
  },
@@ -4650,7 +4650,7 @@ window.RELOJES = [
      "img/vida/ltp-1165a-1cdf-3.jpg",
      "img/vida/ltp-1165a-1cdf-4.jpg"
     ],
-    "stock": 22
+    "agotado": true
    }
   ]
  },
@@ -4728,7 +4728,7 @@ window.RELOJES = [
     "precio": 310000,
     "img": "img/ltp-1170n-7ardf.jpg",
     "fotos": [],
-    "stock": 1
+    "agotado": true
    }
   ]
  },
@@ -4775,7 +4775,7 @@ window.RELOJES = [
      "img/vida/ltp-1183q-7adf-4.jpg",
      "img/vida/ltp-1183q-7adf-5.jpg"
     ],
-    "stock": 8
+    "agotado": true
    },
    {
     "code": "LTP-1183Q-9ADF",
@@ -4783,7 +4783,7 @@ window.RELOJES = [
     "precio": 214000,
     "img": "img/ltp-1183q-9adf.jpg",
     "fotos": [],
-    "stock": 4
+    "agotado": true
    }
   ]
  },
@@ -4825,7 +4825,7 @@ window.RELOJES = [
     "fotos": [
      "img/vida/ltp-1234ds-2adf-1.jpg"
     ],
-    "stock": 11
+    "agotado": true
    },
    {
     "code": "LTP-1234DS-4ADF",
@@ -4835,7 +4835,7 @@ window.RELOJES = [
     "fotos": [
      "img/vida/ltp-1234ds-4adf-1.jpg"
     ],
-    "stock": 8
+    "agotado": true
    }
   ]
  },
@@ -4882,7 +4882,7 @@ window.RELOJES = [
      "img/vida/ltp-1302ds-2avdf-3.jpg",
      "img/vida/ltp-1302ds-2avdf-4.jpg"
     ],
-    "stock": 24
+    "agotado": true
    },
    {
     "code": "LTP-1302DS-4AVDF",
@@ -4892,7 +4892,7 @@ window.RELOJES = [
     "fotos": [
      "img/vida/ltp-1302ds-4avdf-1.jpg"
     ],
-    "stock": 28
+    "stock": 1
    }
   ]
  },
@@ -4932,7 +4932,7 @@ window.RELOJES = [
     "precio": 254000,
     "img": "img/ltp-1303d-1avdf.jpg",
     "fotos": [],
-    "stock": 23
+    "stock": 14
    }
   ]
  },
@@ -4972,7 +4972,7 @@ window.RELOJES = [
     "precio": 274000,
     "img": "img/ltp-1303dd-2avdf.jpg",
     "fotos": [],
-    "stock": 10
+    "agotado": true
    },
    {
     "code": "LTP-1303DD-4AVDF",
@@ -4982,7 +4982,7 @@ window.RELOJES = [
     "fotos": [
      "img/vida/ltp-1303dd-4avdf-1.jpg"
     ],
-    "stock": 5
+    "agotado": true
    }
   ]
  },
@@ -5019,7 +5019,7 @@ window.RELOJES = [
     "precio": 136000,
     "img": "img/ltp-v001l-1budf.jpg",
     "fotos": [],
-    "stock": 8
+    "agotado": true
    }
   ]
  },
@@ -5059,7 +5059,7 @@ window.RELOJES = [
     "precio": 166000,
     "img": "img/ltp-v005d-2budf.jpg",
     "fotos": [],
-    "stock": 10
+    "agotado": true
    },
    {
     "code": "LTP-V005D-7BUDF",
@@ -5069,7 +5069,7 @@ window.RELOJES = [
     "fotos": [
      "img/vida/ltp-v005d-7budf-1.jpg"
     ],
-    "stock": 10
+    "agotado": true
    }
   ]
  },
