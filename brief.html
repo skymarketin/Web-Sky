@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="theme-color" content="#060709" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <title>Brief | Sky Marketing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Brief del cliente: una pregunta a la vez. Cada respuesta se guarda en la Sky App al enviarla
+       (Worker sky-brief), así el cliente puede cerrar y seguir donde iba. Las preguntas vienen de la app. */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --black: #060709; --white: #EDEAE4; --sky: #7EDCFF; --gray: rgba(237,234,228,.5); --line: rgba(237,234,228,.14); --card: rgba(237,234,228,.04); }
+    html, body { height: 100%; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--black); color: var(--white); -webkit-font-smoothing: antialiased; overflow: hidden; }
+    body::after { content: ''; position: fixed; inset: -20% -10% auto auto; width: 70vmax; height: 70vmax; pointer-events: none; z-index: 0;
+      background: radial-gradient(circle, rgba(126,220,255,.08), transparent 60%); }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+    /* Barra de arriba */
+    .top { position: fixed; top: 0; left: 0; right: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between;
+      padding: calc(14px + env(safe-area-inset-top)) 5vw 14px; background: linear-gradient(var(--black) 60%, transparent); }
+    .top img { height: 26px; width: auto; }
+    .estado { font-size: 12px; color: var(--gray); display: flex; align-items: center; gap: 6px; }
+    .estado .pt { width: 7px; height: 7px; border-radius: 50%; background: var(--sky); }
+    .estado.malo .pt { background: #ffb36b; }
+    .barra { position: fixed; top: 0; left: 0; right: 0; height: 3px; background: var(--line); z-index: 6; }
+    .barra div { height: 100%; width: 0; background: var(--sky); transition: width .4s ease; }
+
+    /* Pantalla */
+    .escena { position: relative; z-index: 1; height: 100%; height: 100dvh; overflow-y: auto; -webkit-overflow-scrolling: touch;
+      display: flex; padding: 90px 6vw 110px; }
+    .q { margin: auto; width: 100%; max-width: 680px; animation: entra .42s cubic-bezier(.2,.7,.2,1); }
+    .q.sale { animation: sale .22s ease forwards; }
+    .q.sale-abajo { animation: saleAbajo .22s ease forwards; }
+    @keyframes entra { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+    @keyframes sale { to { opacity: 0; transform: translateY(-26px); } }
+    @keyframes saleAbajo { to { opacity: 0; transform: translateY(26px); } }
+    .parte { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--sky); margin-bottom: 14px; }
+    .tit { display: flex; gap: 12px; align-items: baseline; }
+    .num { color: var(--sky); font-size: 15px; font-weight: 600; white-space: nowrap; flex-shrink: 0; }
+    h1 { font-size: clamp(21px, 3.4vw, 30px); line-height: 1.3; font-weight: 600; letter-spacing: -.3px; }
+    h1 .opc { color: var(--gray); font-weight: 400; font-size: .7em; }
+    .ej { color: var(--gray); font-size: 15px; line-height: 1.5; margin: 10px 0 0; font-style: italic; }
+    .cuerpo { margin-top: 30px; }
+    .sub2 { color: var(--gray); font-size: 17px; line-height: 1.6; margin-top: 14px; }
+
+    /* Campos */
+    .in { width: 100%; background: transparent; border: 0; border-bottom: 1.5px solid var(--line); color: var(--white);
+      font: 400 22px/1.4 'Inter', sans-serif; padding: 8px 0 10px; outline: none; transition: border-color .2s; border-radius: 0; resize: none; }
+    .in::placeholder { color: rgba(237,234,228,.25); }
+    .in:focus { border-color: var(--sky); }
+    textarea.in { min-height: 52px; max-height: 45vh; overflow-y: auto; }
+    .campo + .campo { margin-top: 22px; }
+    .campo label { display: block; font-size: 13px; color: var(--gray); margin-bottom: 2px; }
+    .campo .in { font-size: 20px; }
+
+    /* Opciones */
+    .ops { display: flex; flex-direction: column; gap: 9px; max-width: 520px; }
+    .op { display: flex; align-items: center; gap: 12px; text-align: left; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line);
+      background: var(--card); font-size: 17px; line-height: 1.35; transition: border-color .15s, background .15s; }
+    .op:hover { border-color: rgba(126,220,255,.5); }
+    .op .k { flex-shrink: 0; width: 24px; height: 24px; border-radius: 6px; border: 1px solid rgba(126,220,255,.45); color: var(--sky);
+      font-size: 12px; font-weight: 700; display: grid; place-items: center; }
+    .op .ck { margin-left: auto; color: var(--sky); opacity: 0; font-weight: 700; }
+    .op.on { border-color: var(--sky); background: rgba(126,220,255,.1); }
+    .op.on .k { background: var(--sky); color: var(--black); }
+    .op.on .ck { opacity: 1; }
+    .otro { margin-top: 4px; }
+    .nota { font-size: 13px; color: var(--gray); margin-bottom: 12px; }
+
+    /* Botones */
+    .acc { display: flex; align-items: center; gap: 16px; margin-top: 28px; flex-wrap: wrap; }
+    .btn { background: var(--sky); color: var(--black); font-weight: 700; font-size: 17px; padding: 12px 26px; border-radius: 10px;
+      transition: transform .15s, background .15s; display: inline-flex; align-items: center; gap: 8px; }
+    .btn:hover { background: #a8eaff; transform: translateY(-1px); }
+    .btn:disabled { opacity: .5; transform: none; cursor: default; }
+    .link { color: var(--gray); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+    .tecla { color: var(--gray); font-size: 13px; }
+    .tecla b { font-weight: 600; color: var(--white); }
+    .error { color: #ffb36b; font-size: 14px; margin-top: 14px; min-height: 1em; }
+
+    /* Flechas */
+    .nav { position: fixed; right: 5vw; bottom: calc(22px + env(safe-area-inset-bottom)); z-index: 5; display: flex; gap: 2px; }
+    .nav button { width: 42px; height: 38px; background: var(--sky); color: var(--black); font-size: 18px; font-weight: 700; display: grid; place-items: center; }
+    .nav button:first-child { border-radius: 8px 0 0 8px; }
+    .nav button:last-child { border-radius: 0 8px 8px 0; }
+    .nav button:disabled { opacity: .35; cursor: default; }
+    .cuenta { position: fixed; left: 5vw; bottom: calc(30px + env(safe-area-inset-bottom)); z-index: 5; font-size: 13px; color: var(--gray); }
+
+    .gira { width: 26px; height: 26px; border: 2.5px solid var(--line); border-top-color: var(--sky); border-radius: 50%; animation: gira .8s linear infinite; margin: auto; }
+    @keyframes gira { to { transform: rotate(360deg); } }
+
+    @media (max-width: 640px) {
+      .escena { padding: 78px 22px 96px; }
+      .q { margin: 0 auto auto; padding-top: 4vh; }
+      .tit { flex-direction: column; gap: 6px; }
+      .num { font-size: 13px; }
+      .in { font-size: 19px; }
+      .campo .in { font-size: 18px; }
+      .op { font-size: 16px; padding: 13px 12px; }
+      .btn { width: 100%; justify-content: center; padding: 15px; }
+      .acc { gap: 12px; }
+      .acc .link { margin: 0 auto; }
+      .tecla { display: none; }
+      .top img { height: 22px; }
+    }
+    @media (hover: none) { .tecla { display: none; } .op .k { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="barra"><div id="barra"></div></div>
+  <header class="top">
+    <img src="assets/logo-light.png" alt="Sky Marketing" />
+    <span class="estado" id="estado" hidden><span class="pt"></span><span id="estadoTxt">Guardado</span></span>
+  </header>
+  <main class="escena" id="escena"><div class="q"><div class="gira"></div></div></main>
+  <div class="cuenta" id="cuenta" hidden></div>
+  <div class="nav" id="nav" hidden>
+    <button id="arriba" aria-label="Pregunta anterior">↑</button>
+    <button id="abajo" aria-label="Pregunta siguiente">↓</button>
+  </div>
+
+  <script>
+  (() => {
+    // En el PC (localhost) se puede probar contra una API local: brief.html?c=<id>&api=http://127.0.0.1:8790
+    const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+    const API = (local && new URLSearchParams(location.search).get('api')) || 'https://sky-brief.skymarketing.workers.dev';
+    const id = new URLSearchParams(location.search).get('c') || '';
+    const LETRAS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    const tactil = matchMedia('(hover: none)').matches;
+    const $ = s => document.querySelector(s);
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const kB = `brief-borrador-${id}`, kC = `brief-cola-${id}`;
+    const leerLS = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+    const guardarLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+    // Estado: P preguntas, R respuestas enviadas, pos = pantalla actual (-1 bienvenida, P.length = final), max = hasta dónde puede bajar
+    let P = [], R = {}, marca = '', pos = -1, max = 0, completo = false, borr = leerLS(kB, {}), cola = leerLS(kC, []), enviando = false;
+
+    // ---------- Guardado: cada respuesta va a una cola que se manda en orden; si no hay internet, reintenta ----------
+    function estado(txt, malo) { const e = $('#estado'); e.hidden = false; e.classList.toggle('malo', !!malo); $('#estadoTxt').textContent = txt; }
+    async function vaciarCola() {
+      if (enviando || !cola.length) return;
+      enviando = true; estado('Guardando…');
+      while (cola.length) {
+        const x = cola[0];
+        try {
+          const r = await fetch(`${API}/${id}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(x) });
+          if (r.status >= 500) throw new Error();
+          cola.shift(); guardarLS(kC, cola);
+        } catch {
+          enviando = false; estado('Sin conexión: se guarda al volver', true);
+          setTimeout(vaciarCola, 4000); return;
+        }
+      }
+      enviando = false; estado('Guardado ✓');
+    }
+    function enviar(q, v) { cola = cola.filter(x => x.q !== q); cola.push({ q, v }); guardarLS(kC, cola); vaciarCola(); }
+    addEventListener('online', vaciarCola);
+
+    // ---------- Valores ----------
+    const lleno = v => v != null && (Array.isArray(v) ? v.length > 0 : typeof v === 'object' ? Object.values(v).some(x => String(x).trim()) : String(v).trim() !== '');
+    const valor = p => borr[p.id] !== undefined ? borr[p.id] : R[p.id];
+    function borrador(p, v) { borr[p.id] = v; guardarLS(kB, borr); }
+
+    // ---------- Pantallas ----------
+    function pintar(html, dir) {
+      const viejo = $('#escena .q');
+      const poner = () => { $('#escena').innerHTML = `<div class="q">${html}</div>`; $('#escena').scrollTop = 0; enfocar(); };
+      if (viejo && dir) { viejo.classList.add(dir > 0 ? 'sale' : 'sale-abajo'); setTimeout(poner, 200); } else poner();
+      const enQ = pos >= 0 && pos < P.length;
+      $('#barra').style.width = `${P.length ? Math.round(100 * Object.keys(R).length / P.length) : 0}%`;
+      $('#nav').hidden = !enQ && pos !== P.length;
+      $('#arriba').disabled = pos <= 0;
+      $('#abajo').disabled = pos >= Math.min(max, P.length);
+      $('#cuenta').hidden = !enQ; $('#cuenta').textContent = enQ ? `${pos + 1} de ${P.length}` : '';
+    }
+    function enfocar() {
+      if (tactil) return; // en el celular no se abre el teclado solo
+      const el = $('#escena .in'); if (el) { el.focus(); if (el.setSelectionRange && el.value) el.setSelectionRange(el.value.length, el.value.length); }
+    }
+    function crecer(t) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; }
+
+    function bienvenida() {
+      pos = -1;
+      const n = Object.keys(R).length;
+      const vuelta = n > 0;
+      pintar(`<div class="parte">Brief · ${esc(marca)}</div>
+        <h1>${vuelta ? '¡Hola de nuevo! 👋' : `Hola, ${esc(marca)} 👋`}</h1>
+        <p class="sub2">${vuelta
+          ? `Vas en la pregunta <b>${Math.min(max + 1, P.length)} de ${P.length}</b>. Todo lo que respondiste quedó guardado.`
+          : `Gracias por elegirnos. Estas respuestas nos ayudan a conocer mucho más tu negocio y a hacerte una mejor estrategia de anuncios.<br><br>Son ${P.length} preguntas, unos 20 minutos. Cada respuesta se guarda al enviarla: si tienes que irte, cierra y sigue después desde este mismo link.`}</p>
+        <div class="acc"><button class="btn" data-ir="${vuelta ? Math.min(max, P.length) : 0}">${vuelta ? 'Seguir' : 'Empezar'} →</button><span class="tecla">o presiona <b>Enter ↵</b></span></div>`);
+    }
+
+    function pregunta(i, dir) {
+      pos = i;
+      const p = P[i], v = valor(p);
+      let cuerpo = '';
+      if (p.tipo === 'corto') cuerpo = `<input class="in" type="text" data-in value="${esc(v || '')}" placeholder="Escribe tu respuesta aquí…" enterkeyhint="next" />`;
+      else if (p.tipo === 'largo') cuerpo = `<textarea class="in" rows="1" data-in placeholder="Escribe tu respuesta aquí…">${esc(v || '')}</textarea>`;
+      else if (p.tipo === 'campos') cuerpo = p.campos.map((c, k) => `<div class="campo"><label for="c${k}">${esc(c.label)}${c.opcional ? ' <span>(opcional)</span>' : ''}</label>
+        <input class="in" id="c${k}" data-campo="${esc(c.id)}" type="${c.tipo || 'text'}" ${c.tipo === 'tel' ? 'inputmode="tel" autocomplete="tel"' : c.tipo === 'email' ? 'autocomplete="email"' : ''} value="${esc(v?.[c.id] || '')}" enterkeyhint="next" /></div>`).join('');
+      else {
+        const varias = p.tipo === 'varias', lista = Array.isArray(v) ? v : v ? [v] : [];
+        const otroV = (lista.find(x => x.startsWith('Otro: ')) || '').slice(6);
+        const elegida = o => o === 'Otro' ? lista.some(x => x === 'Otro' || x.startsWith('Otro: ')) : lista.includes(o);
+        cuerpo = `${varias ? '<p class="nota">Puedes elegir varias</p>' : ''}<div class="ops">${p.opciones.map((o, k) => `<button class="op ${elegida(o) ? 'on' : ''}" data-op="${esc(o)}"><span class="k">${LETRAS[k]}</span><span>${esc(o)}</span><span class="ck">✓</span></button>`).join('')}
+          ${p.opciones.includes('Otro') ? `<input class="in otro" data-otro type="text" placeholder="¿Cuál?" value="${esc(otroV)}" ${elegida('Otro') ? '' : 'hidden'} />` : ''}</div>`;
+      }
+      const ultima = i === P.length - 1;
+      pintar(`<div class="parte">${esc(p.parte)}</div>
+        <div class="tit"><span class="num">${i + 1} →</span><div><h1>${esc(p.texto)}${p.opcional ? ' <span class="opc">(opcional)</span>' : ''}</h1>${p.ej ? `<p class="ej">${esc(p.ej)}</p>` : ''}</div></div>
+        <div class="cuerpo">${cuerpo}</div>
+        <p class="error" id="error"></p>
+        <div class="acc"><button class="btn" data-ok>${ultima ? 'Terminar' : 'OK'} ✓</button>
+          ${p.opcional ? '<button class="link" data-saltar>Saltar</button>' : ''}
+          <span class="tecla">${p.tipo === 'largo' ? '<b>Enter ↵</b> para seguir · <b>Shift + Enter</b> nueva línea' : 'o presiona <b>Enter ↵</b>'}</span></div>`, dir);
+      setTimeout(() => document.querySelectorAll('textarea.in').forEach(crecer), dir ? 220 : 0);
+    }
+
+    function final(dir) {
+      pos = P.length;
+      const faltan = P.filter(p => !p.opcional && !lleno(R[p.id]));
+      pintar(`<div class="parte">Último paso</div>
+        <h1>${faltan.length ? 'Te faltan algunas respuestas' : '¡Listo! Ya respondiste todo 🙌'}</h1>
+        <p class="sub2">${faltan.length
+          ? `Faltan ${faltan.length}: ${faltan.slice(0, 4).map(p => `<button class="link" data-ir="${P.indexOf(p)}">${P.indexOf(p) + 1}. ${esc(p.texto.slice(0, 48))}…</button>`).join('<br>')}`
+          : 'Tus respuestas ya nos llegaron. Envía el brief para avisarle al equipo que terminaste.'}</p>
+        <div class="acc">${faltan.length ? '' : '<button class="btn" data-fin>Enviar brief →</button>'}<button class="link" data-ir="0">Revisar mis respuestas</button></div>
+        <p class="error" id="error"></p>`, dir);
+    }
+
+    function gracias() {
+      pos = P.length + 1;
+      const nombre = (R.contacto?.nombre || '').split(' ')[0];
+      pintar(`<div class="parte">Brief · ${esc(marca)}</div>
+        <h1>¡Gracias${nombre ? `, ${esc(nombre)}` : ''}! 💙</h1>
+        <p class="sub2">Ya tenemos todo lo que necesitamos para empezar. El equipo de Sky Marketing lo revisa y te escribe por WhatsApp con los siguientes pasos.<br><br>Si quieres cambiar algo, puedes volver a este link cuando quieras.</p>
+        <div class="acc"><button class="link" data-ir="0">Revisar mis respuestas</button></div>`);
+      $('#nav').hidden = true;
+    }
+
+    function ir(i, dir = 1) {
+      i = Math.max(0, Math.min(i, P.length));
+      if (i === P.length) final(dir); else pregunta(i, dir);
+    }
+
+    // ---------- Leer lo que hay en pantalla y validar ----------
+    function leer(p) {
+      const q = $('#escena .q');
+      if (p.tipo === 'corto' || p.tipo === 'largo') return q.querySelector('[data-in]').value.trim();
+      if (p.tipo === 'campos') return Object.fromEntries([...q.querySelectorAll('[data-campo]')].map(x => [x.dataset.campo, x.value.trim()]));
+      const sel = [...q.querySelectorAll('.op.on')].map(b => b.dataset.op), otro = q.querySelector('[data-otro]')?.value.trim();
+      const lista = sel.map(o => o === 'Otro' && otro ? `Otro: ${otro}` : o);
+      return p.tipo === 'varias' ? lista : lista[0] || '';
+    }
+    function validar(p, v) {
+      if (p.tipo === 'campos') {
+        for (const c of p.campos) {
+          const x = v[c.id] || '';
+          if (!c.opcional && !x) return `Falta: ${c.label.toLowerCase()}`;
+          if (x && c.tipo === 'email' && !/^\S+@\S+\.\S+$/.test(x)) return 'Revisa el correo';
+          if (x && c.tipo === 'tel' && x.replace(/\D/g, '').length < 7) return 'Revisa el número de WhatsApp';
+        }
+        return '';
+      }
+      if (!p.opcional && !lleno(v)) return p.tipo === 'opciones' || p.tipo === 'varias' ? 'Elige una opción' : 'Escribe tu respuesta para seguir';
+      return '';
+    }
+    function ok(saltar) {
+      const p = P[pos]; if (!p) return;
+      const v = saltar ? null : leer(p), e = saltar ? '' : validar(p, v);
+      if (e) { $('#error').textContent = e; return; }
+      const antes = JSON.stringify(R[p.id] ?? null), ahora = lleno(v) ? v : null;
+      if (ahora === null) delete R[p.id]; else R[p.id] = ahora;
+      delete borr[p.id]; guardarLS(kB, borr);
+      if (JSON.stringify(ahora) !== antes || !(pos < max)) enviar(p.id, ahora);
+      max = Math.max(max, pos + 1);
+      ir(pos + 1);
+    }
+    async function terminar(b) {
+      b.disabled = true; b.textContent = 'Enviando…';
+      await vaciarCola();
+      try {
+        const r = await fetch(`${API}/${id}/fin`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+        if (!r.ok) throw new Error();
+        completo = true; localStorage.removeItem(kB); gracias();
+      } catch { b.disabled = false; b.textContent = 'Enviar brief →'; $('#error').textContent = 'No se pudo enviar. Revisa el internet e intenta de nuevo.'; }
+    }
+
+    // ---------- Eventos ----------
+    document.addEventListener('click', e => {
+      const t = e.target.closest('[data-ok],[data-saltar],[data-ir],[data-op],[data-fin]');
+      if (!t) return;
+      if ('ok' in t.dataset) ok();
+      else if ('saltar' in t.dataset) ok(true);
+      else if ('fin' in t.dataset) terminar(t);
+      else if (t.dataset.ir !== undefined) ir(+t.dataset.ir);
+      else if (t.dataset.op !== undefined) elegir(t);
+    });
+    function elegir(b) {
+      const p = P[pos], varias = p.tipo === 'varias';
+      if (varias) b.classList.toggle('on');
+      else { document.querySelectorAll('.op.on').forEach(x => x !== b && x.classList.remove('on')); b.classList.add('on'); }
+      const otro = $('[data-otro]');
+      if (otro) { otro.hidden = !$('.op.on[data-op="Otro"]'); if (!otro.hidden && b.dataset.op === 'Otro' && b.classList.contains('on')) otro.focus(); }
+      $('#error').textContent = '';
+      borrador(p, leer(p));
+      // Una sola opción: sigue sola, como en Typeform
+      if (!varias && b.dataset.op !== 'Otro') setTimeout(() => { if (P[pos] === p) ok(); }, 320);
+    }
+    document.addEventListener('input', e => {
+      const p = P[pos]; if (!p) return;
+      if (e.target.matches('textarea.in')) crecer(e.target);
+      $('#error') && ($('#error').textContent = '');
+      borrador(p, leer(p));
+    });
+    document.addEventListener('keydown', e => {
+      const enCampo = e.target.matches('input, textarea');
+      if (e.key === 'Enter' && !e.isComposing) {
+        if (e.target.matches('textarea') && (e.shiftKey || tactil)) return; // nueva línea
+        if (e.target.matches('button')) return;
+        e.preventDefault();
+        if (pos === -1) return $('[data-ir]')?.click();
+        if (pos === P.length) return $('[data-fin]')?.click();
+        if (pos < P.length) {
+          const campos = [...document.querySelectorAll('[data-campo]')], k = campos.indexOf(e.target);
+          if (k >= 0 && k < campos.length - 1) return campos[k + 1].focus(); // entre los campos, Enter pasa al siguiente
+          ok();
+        }
+        return;
+      }
+      // Letras para elegir opciones (A, B, C…)
+      const p = P[pos];
+      if (!enCampo && p && (p.tipo === 'opciones' || p.tipo === 'varias') && /^[a-z]$/i.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        const b = document.querySelectorAll('.op')[LETRAS.indexOf(e.key.toUpperCase())];
+        if (b) { e.preventDefault(); elegir(b); }
+      }
+    });
+    $('#arriba').onclick = () => pos > 0 && ir(pos - 1, -1);
+    $('#abajo').onclick = () => pos < Math.min(max, P.length) && ir(pos + 1);
+
+    // ---------- Arranque ----------
+    function fallo(msg) { pintar(`<h1>Ups</h1><p class="sub2">${esc(msg)}</p>`); }
+    async function cargar() {
+      if (!/^[A-Za-z0-9]{18}$/.test(id)) return fallo('Este link no está completo. Pídele a Sky Marketing que te lo vuelva a mandar.');
+      try {
+        const r = await fetch(`${API}/${id}`, { cache: 'no-store' }), d = await r.json();
+        if (!r.ok) return fallo(d.error || 'No se pudo abrir el formulario.');
+        P = d.preguntas; R = d.respuestas || {}; marca = d.marca; completo = d.completo;
+        document.title = `Brief ${marca} | Sky Marketing`;
+        // Lo que quedó en la cola sin enviar (cerró sin internet) cuenta como respondido
+        for (const x of cola) { if (lleno(x.v)) R[x.q] = x.v; else delete R[x.q]; }
+        const ult = Math.max(d.ultima ?? -1, ...cola.map(x => P.findIndex(p => p.id === x.q)));
+        max = Math.min(ult + 1, P.length);
+        vaciarCola();
+        if (completo) gracias(); else bienvenida();
+      } catch { fallo('No hay conexión. Revisa el internet y vuelve a abrir el link.'); }
+    }
+    cargar();
+  })();
+  </script>
+</body>
+</html>
