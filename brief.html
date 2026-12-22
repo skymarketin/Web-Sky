@@ -155,7 +155,7 @@
     const guardarLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
     // Estado: P preguntas, R respuestas enviadas, pos = pantalla actual (-1 bienvenida, P.length = final), max = hasta dónde puede bajar
-    let P = [], R = {}, marca = '', pos = -1, max = 0, completo = false, borr = leerLS(kB, {}), cola = leerLS(kC, []), enviando = false;
+    let P = [], R = {}, marca = '', intro = '', pos = -1, max = 0, completo = false, borr = leerLS(kB, {}), cola = leerLS(kC, []), enviando = false;
 
     // ---------- Guardado: cada respuesta va a una cola que se manda en orden; si no hay internet, reintenta ----------
     function estado(txt, malo) { if (prueba) return; const e = $('#estado'); e.hidden = false; e.classList.toggle('malo', !!malo); $('#estadoTxt').textContent = txt; }
@@ -209,7 +209,7 @@
         <h1>${vuelta ? '¡Hola de nuevo! 👋' : `Hola, ${esc(marca)} 👋`}</h1>
         <p class="sub2">${vuelta
           ? `Vas en la pregunta <b>${Math.min(max + 1, P.length)} de ${P.length}</b>. Todo lo que respondiste quedó guardado.`
-          : `Gracias por elegirnos. Estas respuestas nos ayudan a conocer mucho más tu negocio y a hacerte una mejor estrategia de anuncios.<br><br>Son ${P.length} preguntas, unos ${Math.max(3, Math.round(P.length * 0.45))} minutos. Cada respuesta se guarda al enviarla: si tienes que irte, cierra y sigue después desde este mismo link.`}</p>
+          : `${intro ? esc(intro).replace(/\n/g, '<br>') : 'Gracias por elegirnos. Estas respuestas nos ayudan a conocer mucho más tu negocio y a hacerte una mejor estrategia de anuncios.'}<br><br>Son ${P.length} preguntas, unos ${Math.max(3, Math.round(P.length * 0.45))} minutos. Cada respuesta se guarda al enviarla: si tienes que irte, cierra y sigue después desde este mismo link.`}</p>
         <div class="acc"><button class="btn" data-ir="${vuelta ? Math.min(max, P.length) : 0}">${vuelta ? 'Seguir' : 'Empezar'} →</button><span class="tecla">o presiona <b>Enter ↵</b></span></div>`);
     }
 
@@ -369,7 +369,7 @@
       try {
         const r = await fetch(`${API}/${id}`, { cache: 'no-store' }), d = await r.json();
         if (!r.ok) return fallo(d.error || 'No se pudo abrir el formulario.');
-        P = d.preguntas; R = prueba ? {} : d.respuestas || {}; marca = d.marca; completo = prueba ? false : d.completo;
+        P = d.preguntas; R = prueba ? {} : d.respuestas || {}; marca = d.marca; intro = d.intro || ''; completo = prueba ? false : d.completo;
         if (prueba) { d.ultima = -1; document.body.insertAdjacentHTML('beforeend', '<div class="prueba">Vista previa · no se guarda</div>'); }
         document.title = `Brief ${marca} | Sky Marketing`;
         // Lo que quedó en la cola sin enviar (cerró sin internet) cuenta como respondido
