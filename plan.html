@@ -15,7 +15,7 @@
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600&display=swap" />
   <script>
   // Pixel solo en la web publicada, para que las pruebas locales no cuenten como visitas
   if (/(^|\.)skymarketing\.com\.co$/.test(location.hostname)) {
@@ -24,99 +24,123 @@
   }
   </script>
   <style>
-    :root { --cielo:#7EDCFF; --azul:#4B8FD8; --menta:#A7E9D2; --gris:#EEF4F7; --noche:#2B3A4A; --linea:#c9d6de; --suave:#52667a; }
+    /* Branding de Sky (Sky App > Marcas > Sky Marketing): Sora Regular y Semibold, cinco colores */
+    :root { --cielo:#7EDCFF; --azul:#4B8FD8; --menta:#A7E9D2; --gris:#EEF4F7; --noche:#2B3A4A; --lado:clamp(20px,5vw,110px); }
     * { box-sizing:border-box; margin:0; padding:0; }
     html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
-    body { background:var(--gris); color:var(--noche); font:400 17px/1.55 Inter,system-ui,sans-serif; }
-    .ancho { max-width:680px; margin:0 auto; padding:0 20px; }
-    h1,h2 { font-family:Newsreader,Georgia,serif; font-weight:500; line-height:1.08; letter-spacing:-.01em; text-wrap:balance; }
-    button,a { font:inherit; color:inherit; -webkit-tap-highlight-color:transparent; }
-    :focus-visible { outline:3px solid var(--azul); outline-offset:3px; }
+    body { background:var(--gris); color:var(--noche); font:400 16px/1.6 Sora,system-ui,sans-serif; }
+    h1,h2,h3,b,button,.fuerte { font-weight:600; }
+    h1,h2,h3 { line-height:1.12; letter-spacing:-.025em; text-wrap:balance; }
+    button,a { font-family:inherit; color:inherit; -webkit-tap-highlight-color:transparent; }
+    :focus-visible { outline:3px solid var(--noche); outline-offset:3px; }
 
-    header { background:var(--noche); color:var(--gris); padding:28px 0 44px; }
-    header img { width:112px; height:56px; object-fit:cover; display:block; margin:0 0 36px -12px; }
-    h1 { font-size:clamp(40px,11vw,62px); }
-    header p { margin-top:18px; font-size:18px; max-width:34em; }
+    header { background:var(--cielo); padding:28px var(--lado) 40px; display:grid; gap:40px; }
+    header img { width:190px; height:auto; display:block; }
+    h1 { font-size:clamp(38px,10.5vw,52px); }
+    .intro p { margin-top:20px; font-size:17px; max-width:32em; }
+    a.pdf,a.wpp { display:inline-flex; align-items:center; min-height:52px; margin-top:26px; padding:0 24px; border-radius:26px; font-weight:600; text-decoration:none; }
+    a.pdf { background:var(--noche); color:var(--gris); }
+    .cuenta { background:var(--gris); border-radius:24px; padding:26px 22px; }
+    .cuenta h2 { font-size:23px; }
+    .nota { margin-top:10px; font-size:15px; }
+    .nums { display:grid; grid-template-columns:repeat(6,1fr); gap:8px; margin-top:20px; }
+    .nums button { height:48px; border:2px solid var(--noche); background:none; border-radius:12px; font-size:16px; cursor:pointer; }
+    .nums button[aria-pressed=true] { background:var(--noche); color:var(--gris); }
+    #lectura:not(:empty) { margin-top:18px; }
 
-    header a.pdf { display:inline-flex; align-items:center; min-height:48px; margin-top:24px; padding:0 20px; border:2px solid var(--cielo); border-radius:10px; font-weight:600; text-decoration:none; }
+    .avance { position:sticky; top:0; z-index:2; background:var(--noche); color:var(--gris); padding:14px var(--lado); display:flex; align-items:center; gap:16px; font-weight:600; font-size:14px; }
+    .barra { flex:1; height:10px; border-radius:5px; background:#48596b; overflow:hidden; }
+    .barra i { display:block; height:100%; width:0; background:var(--menta); transition:width .25s; }
 
-    .cuenta { padding:36px 0 8px; }
-    .cuenta h2 { font-size:28px; }
-    .cuenta .nota { margin-top:8px; color:var(--suave); }
-    .nums { display:grid; grid-template-columns:repeat(11,1fr); gap:4px; margin:18px 0 14px; }
-    .nums button { height:46px; border:1px solid var(--linea); background:none; border-radius:8px; font-weight:600; cursor:pointer; }
-    .nums button[aria-pressed=true] { background:var(--noche); color:var(--gris); border-color:var(--noche); }
-    #lectura { min-height:80px; }
+    .semana { padding:52px var(--lado) 44px; scroll-margin-top:44px; }
+    .semana:nth-child(2) { background:var(--menta); }
+    .semana:nth-child(4) { background:var(--cielo); }
+    .titulo h2 { font-size:34px; }
+    .titulo p { margin-top:12px; max-width:26em; }
+    ol { list-style:none; margin-top:28px; display:grid; gap:0 36px; }
+    li { border-top:2px solid var(--noche); padding:18px 0 28px; }
+    label { display:grid; grid-template-columns:1fr 30px; gap:4px 14px; cursor:pointer; }
+    label .dia { font-size:15px; font-weight:600; align-self:center; }
+    label h3 { font-size:20px; line-height:1.25; grid-column:1/-1; margin-top:6px; }
+    label .que { grid-column:1/-1; font-size:15.5px; }
+    input { appearance:none; width:30px; height:30px; border:2px solid var(--noche); border-radius:50%; cursor:pointer; display:grid; place-items:center; grid-column:2; grid-row:1; }
+    input:checked { background:var(--noche); }
+    input:checked::after { content:""; width:7px; height:13px; border:solid var(--menta); border-width:0 3px 3px 0; transform:translateY(-2px) rotate(45deg); }
+    li.hecho h3 { text-decoration:line-through; text-decoration-thickness:2px; }
+    .mensaje { margin-top:16px; background:var(--noche); color:var(--gris); border-radius:18px 18px 18px 4px; padding:16px 18px; font-size:15px; }
+    .mensaje button { margin-top:12px; min-height:44px; padding:0 18px; border:0; border-radius:22px; background:var(--cielo); color:var(--noche); font-size:14px; cursor:pointer; }
 
-    .avance { position:sticky; top:0; z-index:2; background:var(--gris); border-bottom:1px solid var(--linea); padding:12px 0; }
-    .avance .ancho { display:flex; align-items:center; gap:14px; font-weight:600; font-size:15px; }
-    .barra { flex:1; height:8px; border-radius:4px; background:var(--linea); overflow:hidden; }
-    .barra i { display:block; height:100%; width:0; background:var(--azul); transition:width .25s; }
-
-    .semana { padding:44px 0 4px; }
-    .semana h2 { font-size:34px; }
-    .semana > .ancho > p { margin-top:8px; color:var(--suave); }
-    ol { list-style:none; margin-top:20px; }
-    li { border-top:1px solid var(--linea); padding:18px 0; }
-    label { display:grid; grid-template-columns:28px 1fr; gap:14px; cursor:pointer; }
-    input { appearance:none; width:28px; height:28px; border:2px solid var(--suave); border-radius:8px; cursor:pointer; display:grid; place-items:center; }
-    input:checked { background:var(--menta); border-color:var(--noche); }
-    input:checked::after { content:""; width:7px; height:13px; border:solid var(--noche); border-width:0 3px 3px 0; transform:translateY(-2px) rotate(45deg); }
-    label b { display:block; font-weight:600; font-size:18px; line-height:1.35; }
-    label b em { font-style:normal; color:#2f6cae; }
-    label span span { display:block; margin-top:4px; }
-    li.hecho label b { color:var(--suave); }
-    .mensaje { margin:14px 0 0 42px; background:#dfeaf0; border-radius:12px; padding:14px 16px; }
-    .mensaje p { white-space:pre-line; }
-    .mensaje button { margin-top:10px; min-height:44px; padding:0 16px; border:0; border-radius:8px; background:var(--noche); color:var(--gris); font-weight:600; font-size:15px; cursor:pointer; }
-
-    footer { background:var(--noche); color:var(--gris); margin-top:48px; padding:48px 0 56px; }
+    footer { background:var(--noche); color:var(--gris); padding:56px var(--lado) 64px; }
     footer h2 { font-size:36px; }
-    footer p { margin:14px 0 24px; max-width:34em; }
-    footer a.wpp { display:inline-flex; align-items:center; min-height:52px; padding:0 24px; border-radius:10px; background:var(--cielo); color:var(--noche); font-weight:700; text-decoration:none; }
+    footer p { margin-top:16px; max-width:36em; }
+    footer a.wpp { background:var(--menta); color:var(--noche); }
+
+    @media screen and (min-width:700px) { ol { grid-template-columns:1fr 1fr; } .nums { grid-template-columns:repeat(11,1fr); } }
+    @media screen and (min-width:1000px) {
+      header { min-height:calc(100vh - 48px); padding-top:40px; padding-bottom:56px; grid-template:auto 1fr / 1.25fr 1fr; gap:32px 6vw; align-items:center; }
+      header img { width:230px; grid-column:1/-1; }
+      h1 { font-size:clamp(52px,5.6vw,108px); }
+      .intro p { font-size:clamp(18px,1.35vw,24px); }
+      .cuenta { padding:clamp(32px,2.8vw,52px); border-radius:32px; }
+      .cuenta h2 { font-size:clamp(26px,2.1vw,38px); }
+      .nums { grid-template-columns:repeat(6,1fr); gap:10px; } .nums button { height:clamp(54px,4vw,72px); font-size:18px; }
+      #lectura { min-height:4.8em; }
+      .semana { min-height:100vh; padding-top:96px; padding-bottom:72px; display:grid; grid-template-columns:minmax(240px,1fr) 3.4fr; gap:5vw; }
+      .titulo { position:sticky; top:96px; align-self:start; }
+      .titulo h2 { font-size:clamp(36px,3vw,58px); }
+      ol { margin-top:0; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); align-content:start; }
+      footer { min-height:60vh; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; }
+      footer h2 { font-size:clamp(48px,5vw,92px); } footer p { font-size:19px; }
+    }
+    @media (hover:hover) { a.pdf:hover,a.wpp:hover,.mensaje button:hover { filter:brightness(1.08); } .nums button:not([aria-pressed=true]):hover { background:var(--cielo); } }
     @media (prefers-reduced-motion:reduce) { * { transition:none!important; scroll-behavior:auto!important; } }
+
     @page { size:letter; margin:0; }
     @media print {
       * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
-      html { background:var(--gris); }
-      body { font-size:13px; }
-      .avance,.cuenta,.mensaje button,header a.pdf { display:none; }
-      header { padding:28px 0 30px; } header img { margin-bottom:22px; } h1 { font-size:42px; } header p { font-size:15px; }
-      .semana { padding-top:28px; } .semana + .semana { break-before:page; padding-top:48px; } .semana h2 { font-size:28px; break-after:avoid; } .semana > .ancho > p { break-after:avoid; }
-      li { break-inside:avoid; padding:12px 0; } label b { font-size:14.5px; } input { width:22px; height:22px; } .mensaje { padding:10px 14px; margin-top:10px; }
-      .semana:last-child { padding-top:34px; } .semana:last-child li { padding:10px 0; }
-      footer { break-inside:avoid; padding:22px 0; margin-top:12px; } footer h2 { font-size:28px; }
+      :root { --lado:56px; }
+      body { font-size:12px; line-height:1.5; } header,.semana,footer { zoom:1.07; }
+      .avance,.cuenta,.mensaje button,a.pdf { display:none; }
+      header { padding:30px 56px 28px; gap:24px; } header img { width:150px; } h1 { font-size:38px; } .intro p { margin-top:12px; font-size:13.5px; }
+      .semana { padding:26px 56px 0; height:calc(792pt / 1.07); overflow:hidden; } .semana + .semana { break-before:page; padding-top:44px; }
+      .semana:first-child,.semana:last-child { height:auto; } .semana:last-child { padding-bottom:16px; }
+      .titulo h2 { font-size:25px; } .titulo p { margin-top:6px; max-width:none; } ol { margin-top:14px; }
+      li { border-top-width:1px; padding:9px 0 11px; break-inside:avoid; } label { grid-template-columns:48px 1fr 22px; gap:1px 10px; }
+      label .dia { font-size:12px; } label h3 { font-size:14px; letter-spacing:-.01em; grid-column:2; grid-row:1; margin:0; } label .que { font-size:12px; grid-column:2; }
+      input { width:20px; height:20px; grid-column:3; } .mensaje { margin:8px 32px 0 58px; padding:9px 14px; font-size:11.5px; border-radius:12px 12px 12px 3px; }
+      footer { break-inside:avoid; padding:22px 56px 26px; } footer h2 { font-size:25px; } footer p { margin-top:8px; } footer a.wpp { min-height:40px; margin-top:14px; }
     }
   </style>
 </head>
 <body>
-  <header><div class="ancho">
-    <img src="/assets/logo-light.png" alt="Sky Marketing" />
-    <h1>Plan de 30 días para salir a buscar clientes</h1>
-    <p>Los recomendados son buenos, pero llegan cuando otro se acuerda de ti. Aquí tienes una tarea por día para buscar clientes por tu cuenta.</p>
-    <a class="pdf" href="/plan-30-dias-sky-marketing.pdf">Descargar PDF</a>
-  </div></header>
+  <header>
+    <img src="/assets/logo-sky-marketing.png" width="800" height="111" alt="Sky Marketing" />
+    <div class="intro">
+      <h1>Plan de 30 días para salir a buscar clientes</h1>
+      <p>Los recomendados son buenos, pero llegan cuando otro se acuerda de ti. Aquí tienes una tarea por día para buscar clientes por tu cuenta.</p>
+      <a class="pdf" href="/plan-30-dias-sky-marketing.pdf">Descargar PDF</a>
+    </div>
+    <section class="cuenta">
+      <h2 id="preg">De tus últimos 10 clientes, ¿cuántos llegaron recomendados?</h2>
+      <p class="nota">Toca el número. Si no lo sabes, el día 1 es para averiguarlo.</p>
+      <div class="nums" role="group" aria-labelledby="preg"></div>
+      <p id="lectura" aria-live="polite"></p>
+    </section>
+  </header>
 
-  <section class="cuenta"><div class="ancho">
-    <h2 id="preg">De tus últimos 10 clientes, ¿cuántos llegaron recomendados?</h2>
-    <p class="nota">Toca el número. Si no lo sabes, el día 1 es para averiguarlo.</p>
-    <div class="nums" role="group" aria-labelledby="preg"></div>
-    <p id="lectura" aria-live="polite"></p>
-  </div></section>
-
-  <div class="avance"><div class="ancho"><span id="van">0 de 30 días</span><div class="barra"><i></i></div></div></div>
+  <div class="avance"><span id="van">0 de 30 días</span><div class="barra"><i></i></div></div>
   <main></main>
 
-  <footer><div class="ancho">
+  <footer>
     <h2>¿Te trancaste en algún día?</h2>
     <p>Escríbeme por WhatsApp qué vendes y en qué día vas. Soy Kevin, de Sky Marketing: ayudo a empresas a vender más con anuncios en Instagram y Facebook.</p>
     <a class="wpp" href="https://wa.me/573172945026?text=Hola%20Kevin%2C%20estoy%20haciendo%20el%20plan%20de%2030%20d%C3%ADas.%20Vendo%20">Escribir por WhatsApp</a>
-  </div></footer>
+  </footer>
 
 <script>
 // [título, explicación, mensaje para copiar]
 const SEMANAS = [
-  ['Semana 1: decide a quién buscar', 'Antes de salir, mira quién ya te compra y por qué.', [
+  ['Semana 1: decide a quién buscar', 'Antes de salir, mira quién ya te compra y por qué.', [
     ['Anota tus últimos 10 clientes', 'Qué compró cada uno, cuánto pagó y cómo llegó a ti.'],
     ['Marca los 3 mejores', 'Los que no pelearon el precio, te dejaron ganancia y volverían a comprar. Esos son los que vas a buscar.'],
     ['Pregúntales por qué te compraron', 'Guarda las respuestas tal como las escriban. Son las palabras que vas a usar en tus videos.', 'Hola, [nombre]. Te hago una pregunta rápida para mejorar: ¿qué estabas buscando cuando nos compraste, y por qué nos escogiste a nosotros?'],
@@ -125,7 +149,7 @@ const SEMANAS = [
     ['Calcula cuánto te queda por venta', 'Precio menos producto, envío, comisiones y devoluciones. De ahí decide cuánto puedes pagar por conseguir un cliente nuevo. Anótalo: lo usas el día 23.'],
     ['Pídele a alguien que lea tu frase', 'A una persona que no conozca tu negocio. Si no te sabe decir qué vendes y para quién, cámbiala.'],
   ]],
-  ['Semana 2: prepara lo que van a ver', 'El que no te conoce te va a revisar antes de escribirte.', [
+  ['Semana 2: prepara lo que van a ver', 'El que no te conoce te va a revisar antes de escribirte.', [
     ['Arregla tu perfil', 'En los primeros segundos se tiene que entender qué vendes, para quién, en qué ciudad y cómo se compra.'],
     ['Escribe las 5 preguntas que más te hacen', 'Con su respuesta corta: precio, envío, tiempos, garantía, medios de pago. Déjalas guardadas en el celular.'],
     ['Graba 3 videos cortos', 'Uno con el producto en uso, uno respondiendo la pregunta que más te hacen y uno con lo que te dijeron tus clientes el día 3. Con el celular basta.'],
@@ -134,7 +158,7 @@ const SEMANAS = [
     ['Escribe tu primer mensaje de respuesta', 'Saluda, responde lo que preguntaron y termina con una sola pregunta.', '¡Hola, [nombre]! Sí lo tenemos. Vale [precio] y te llega en [tiempo]. ¿Es para ti o para regalar?'],
     ['Haz que alguien intente comprarte', 'Que siga todo el camino, del perfil hasta el pago, y te diga dónde se perdió. Arregla eso primero.'],
   ]],
-  ['Semana 3: sal a buscar', 'Primero los que ya te conocen, después los que no.', [
+  ['Semana 3: sal a buscar', 'Primero los que ya te conocen, después los que no.', [
     ['Escríbeles a clientes que no volvieron', 'Diez, uno por uno y con su nombre. Nada de mensajes masivos.', 'Hola, [nombre]. Hace un tiempo nos compraste [producto]. ¿Cómo te salió? Te escribo porque nos llegó [novedad] y me acordé de ti.'],
     ['Haz una lista de 10 posibles aliados', 'Negocios que ya le venden a tu mismo cliente, pero otra cosa. Si vendes vestidos de fiesta: maquilladoras, salones y fotógrafos.'],
     ['Escríbeles a los primeros 5', 'Llega con una idea concreta, no con "hagamos algo juntos".', 'Hola, [nombre]. Tengo [negocio] y creo que compartimos clientes. Te propongo algo sencillo: yo te recomiendo con los míos y tú a mí con los tuyos, durante un mes. ¿Te suena?'],
@@ -143,7 +167,7 @@ const SEMANAS = [
     ['Anota de dónde llega cada persona', 'Pregúntales a todos cómo supieron de ti. Recomendado, aliado, anuncio o publicación.'],
     ['Retoma a los que preguntaron y no compraron', 'Los anuncios déjalos quietos, todavía es muy pronto para juzgarlos.', 'Hola, [nombre]. Me quedé pensando en lo que buscabas. ¿Lo resolviste o todavía te puedo ayudar con [producto]?'],
   ]],
-  ['Semana 4: mira los números y repite', 'Quédate con lo que trajo clientes y suelta lo demás.', [
+  ['Semana 4: mira los números y repite', 'Quédate con lo que trajo clientes y suelta lo demás.', [
     ['Cuenta lo que pasó', 'Cuántos te escribieron, cuántos compraron y cuánto gastaste. Separado por cada fuente que anotaste.'],
     ['Saca cuánto te costó cada cliente nuevo', 'Lo que gastaste en anuncios, dividido entre los clientes que llegaron por ahí. Compáralo con el número del día 6.'],
     ['Apaga el anuncio que peor va', 'Míralo por ventas, no por me gusta. Si ninguno ha vendido, revisa primero qué pasó con los que escribieron.'],
@@ -168,7 +192,7 @@ function pintarN() { document.querySelectorAll('.nums button').forEach((b, i) =>
 for (let i = 0; i <= 10; i++) { const b = document.createElement('button'); b.type = 'button'; b.textContent = i; b.onclick = () => { est.n = i; guardar(); pintarN(); }; $('.nums').append(b); }
 
 let d = 0;
-$('main').innerHTML = SEMANAS.map(([t, intro, dias]) => `<section class="semana"><div class="ancho"><h2>${t}</h2><p>${intro}</p><ol>${dias.map(([b, x, m]) => { d++; return `<li><label><input type="checkbox" data-d="${d}"><span><b><em>Día ${d}.</em> ${b}</b><span>${x}</span></span></label>${m ? `<div class="mensaje"><p>${m}</p><button type="button">Copiar mensaje</button></div>` : ''}</li>`; }).join('')}</ol></div></section>`).join('');
+$('main').innerHTML = SEMANAS.map(([t, intro, dias]) => `<section class="semana"><div class="titulo"><h2>${t}</h2><p>${intro}</p></div><ol>${dias.map(([b, x, m]) => { d++; return `<li><label><span class="dia">Día ${d}</span><input type="checkbox" data-d="${d}"><h3>${b}</h3><span class="que">${x}</span></label>${m ? `<div class="mensaje"><p>${m}</p><button type="button">Copiar mensaje</button></div>` : ''}</li>`; }).join('')}</ol></section>`).join('');
 
 function pintarDias() {
   document.querySelectorAll('input[data-d]').forEach(c => { c.checked = est.dias.includes(+c.dataset.d); c.closest('li').classList.toggle('hecho', c.checked); });
