@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Plan de 30 días para salir a buscar clientes | Sky Marketing</title>
+  <meta name="description" content="Una tarea por día para que tus ventas no dependan solo de los recomendados." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Sky Marketing" />
+  <meta property="og:title" content="Plan de 30 días para salir a buscar clientes" />
+  <meta property="og:description" content="Una tarea por día para que tus ventas no dependan solo de los recomendados." />
+  <meta property="og:url" content="https://skymarketing.com.co/plan" />
+  <meta property="og:image" content="https://skymarketing.com.co/assets/og-sky.jpg" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500&display=swap" />
+  <script>
+  // Pixel solo en la web publicada, para que las pruebas locales no cuenten como visitas
+  if (/(^|\.)skymarketing\.com\.co$/.test(location.hostname)) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init','1989953454951930');fbq('track','PageView');
+  }
+  </script>
+  <style>
+    :root { --cielo:#7EDCFF; --azul:#4B8FD8; --menta:#A7E9D2; --gris:#EEF4F7; --noche:#2B3A4A; --linea:#c9d6de; --suave:#52667a; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+    body { background:var(--gris); color:var(--noche); font:400 17px/1.55 Inter,system-ui,sans-serif; }
+    .ancho { max-width:680px; margin:0 auto; padding:0 20px; }
+    h1,h2 { font-family:Newsreader,Georgia,serif; font-weight:500; line-height:1.08; letter-spacing:-.01em; text-wrap:balance; }
+    button,a { font:inherit; color:inherit; -webkit-tap-highlight-color:transparent; }
+    :focus-visible { outline:3px solid var(--azul); outline-offset:3px; }
+
+    header { background:var(--noche); color:var(--gris); padding:28px 0 44px; }
+    header img { width:112px; height:56px; object-fit:cover; display:block; margin:0 0 36px -12px; }
+    h1 { font-size:clamp(40px,11vw,62px); }
+    header p { margin-top:18px; font-size:18px; max-width:34em; }
+
+    header a.pdf { display:inline-flex; align-items:center; min-height:48px; margin-top:24px; padding:0 20px; border:2px solid var(--cielo); border-radius:10px; font-weight:600; text-decoration:none; }
+
+    .cuenta { padding:36px 0 8px; }
+    .cuenta h2 { font-size:28px; }
+    .cuenta .nota { margin-top:8px; color:var(--suave); }
+    .nums { display:grid; grid-template-columns:repeat(11,1fr); gap:4px; margin:18px 0 14px; }
+    .nums button { height:46px; border:1px solid var(--linea); background:none; border-radius:8px; font-weight:600; cursor:pointer; }
+    .nums button[aria-pressed=true] { background:var(--noche); color:var(--gris); border-color:var(--noche); }
+    #lectura { min-height:80px; }
+
+    .avance { position:sticky; top:0; z-index:2; background:var(--gris); border-bottom:1px solid var(--linea); padding:12px 0; }
+    .avance .ancho { display:flex; align-items:center; gap:14px; font-weight:600; font-size:15px; }
+    .barra { flex:1; height:8px; border-radius:4px; background:var(--linea); overflow:hidden; }
+    .barra i { display:block; height:100%; width:0; background:var(--azul); transition:width .25s; }
+
+    .semana { padding:44px 0 4px; }
+    .semana h2 { font-size:34px; }
+    .semana > .ancho > p { margin-top:8px; color:var(--suave); }
+    ol { list-style:none; margin-top:20px; }
+    li { border-top:1px solid var(--linea); padding:18px 0; }
+    label { display:grid; grid-template-columns:28px 1fr; gap:14px; cursor:pointer; }
+    input { appearance:none; width:28px; height:28px; border:2px solid var(--suave); border-radius:8px; cursor:pointer; display:grid; place-items:center; }
+    input:checked { background:var(--menta); border-color:var(--noche); }
+    input:checked::after { content:""; width:7px; height:13px; border:solid var(--noche); border-width:0 3px 3px 0; transform:translateY(-2px) rotate(45deg); }
+    label b { display:block; font-weight:600; font-size:18px; line-height:1.35; }
+    label b em { font-style:normal; color:#2f6cae; }
+    label span span { display:block; margin-top:4px; }
+    li.hecho label b { color:var(--suave); }
+    .mensaje { margin:14px 0 0 42px; background:#dfeaf0; border-radius:12px; padding:14px 16px; }
+    .mensaje p { white-space:pre-line; }
+    .mensaje button { margin-top:10px; min-height:44px; padding:0 16px; border:0; border-radius:8px; background:var(--noche); color:var(--gris); font-weight:600; font-size:15px; cursor:pointer; }
+
+    footer { background:var(--noche); color:var(--gris); margin-top:48px; padding:48px 0 56px; }
+    footer h2 { font-size:36px; }
+    footer p { margin:14px 0 24px; max-width:34em; }
+    footer a.wpp { display:inline-flex; align-items:center; min-height:52px; padding:0 24px; border-radius:10px; background:var(--cielo); color:var(--noche); font-weight:700; text-decoration:none; }
+    @media (prefers-reduced-motion:reduce) { * { transition:none!important; scroll-behavior:auto!important; } }
+    @page { size:letter; margin:0; }
+    @media print {
+      * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+      html { background:var(--gris); }
+      body { font-size:13px; }
+      .avance,.cuenta,.mensaje button,header a.pdf { display:none; }
+      header { padding:28px 0 30px; } header img { margin-bottom:22px; } h1 { font-size:42px; } header p { font-size:15px; }
+      .semana { padding-top:28px; } .semana + .semana { break-before:page; padding-top:48px; } .semana h2 { font-size:28px; break-after:avoid; } .semana > .ancho > p { break-after:avoid; }
+      li { break-inside:avoid; padding:12px 0; } label b { font-size:14.5px; } input { width:22px; height:22px; } .mensaje { padding:10px 14px; margin-top:10px; }
+      .semana:last-child { padding-top:34px; } .semana:last-child li { padding:10px 0; }
+      footer { break-inside:avoid; padding:22px 0; margin-top:12px; } footer h2 { font-size:28px; }
+    }
+  </style>
+</head>
+<body>
+  <header><div class="ancho">
+    <img src="/assets/logo-light.png" alt="Sky Marketing" />
+    <h1>Plan de 30 días para salir a buscar clientes</h1>
+    <p>Los recomendados son buenos, pero llegan cuando otro se acuerda de ti. Aquí tienes una tarea por día para buscar clientes por tu cuenta.</p>
+    <a class="pdf" href="/plan-30-dias-sky-marketing.pdf">Descargar PDF</a>
+  </div></header>
+
+  <section class="cuenta"><div class="ancho">
+    <h2 id="preg">De tus últimos 10 clientes, ¿cuántos llegaron recomendados?</h2>
+    <p class="nota">Toca el número. Si no lo sabes, el día 1 es para averiguarlo.</p>
+    <div class="nums" role="group" aria-labelledby="preg"></div>
+    <p id="lectura" aria-live="polite"></p>
+  </div></section>
+
+  <div class="avance"><div class="ancho"><span id="van">0 de 30 días</span><div class="barra"><i></i></div></div></div>
+  <main></main>
+
+  <footer><div class="ancho">
+    <h2>¿Te trancaste en algún día?</h2>
+    <p>Escríbeme por WhatsApp qué vendes y en qué día vas. Soy Kevin, de Sky Marketing: ayudo a empresas a vender más con anuncios en Instagram y Facebook.</p>
+    <a class="wpp" href="https://wa.me/573172945026?text=Hola%20Kevin%2C%20estoy%20haciendo%20el%20plan%20de%2030%20d%C3%ADas.%20Vendo%20">Escribir por WhatsApp</a>
+  </div></footer>
+
+<script>
+// [título, explicación, mensaje para copiar]
+const SEMANAS = [
+  ['Semana 1: decide a quién buscar', 'Antes de salir, mira quién ya te compra y por qué.', [
+    ['Anota tus últimos 10 clientes', 'Qué compró cada uno, cuánto pagó y cómo llegó a ti.'],
+    ['Marca los 3 mejores', 'Los que no pelearon el precio, te dejaron ganancia y volverían a comprar. Esos son los que vas a buscar.'],
+    ['Pregúntales por qué te compraron', 'Guarda las respuestas tal como las escriban. Son las palabras que vas a usar en tus videos.', 'Hola, [nombre]. Te hago una pregunta rápida para mejorar: ¿qué estabas buscando cuando nos compraste, y por qué nos escogiste a nosotros?'],
+    ['Escribe a quién le vendes en una frase', 'Complétala: le vendo a [quién], que necesita [qué] y está cansado de [problema]. Si cabe todo el mundo, todavía no está lista.'],
+    ['Escoge un solo producto para este mes', 'Uno que se explique fácil, te deje ganancia y puedas entregar aunque te pidan más de lo normal.'],
+    ['Calcula cuánto te queda por venta', 'Precio menos producto, envío, comisiones y devoluciones. De ahí decide cuánto puedes pagar por conseguir un cliente nuevo. Anótalo: lo usas el día 23.'],
+    ['Pídele a alguien que lea tu frase', 'A una persona que no conozca tu negocio. Si no te sabe decir qué vendes y para quién, cámbiala.'],
+  ]],
+  ['Semana 2: prepara lo que van a ver', 'El que no te conoce te va a revisar antes de escribirte.', [
+    ['Arregla tu perfil', 'En los primeros segundos se tiene que entender qué vendes, para quién, en qué ciudad y cómo se compra.'],
+    ['Escribe las 5 preguntas que más te hacen', 'Con su respuesta corta: precio, envío, tiempos, garantía, medios de pago. Déjalas guardadas en el celular.'],
+    ['Graba 3 videos cortos', 'Uno con el producto en uso, uno respondiendo la pregunta que más te hacen y uno con lo que te dijeron tus clientes el día 3. Con el celular basta.'],
+    ['Pide 3 testimonios', 'Empieza por tus 3 mejores clientes. Pide permiso antes de publicarlos.', 'Hola, [nombre]. ¿Me ayudas con un video de 20 segundos contando cómo te fue con [producto]? Grabado con el celular está perfecto. ¿Me dejas publicarlo?'],
+    ['Decide quién contesta los mensajes', 'Una persona con nombre propio y un horario. Si nadie responde a tiempo, esa venta se la lleva otro.'],
+    ['Escribe tu primer mensaje de respuesta', 'Saluda, responde lo que preguntaron y termina con una sola pregunta.', '¡Hola, [nombre]! Sí lo tenemos. Vale [precio] y te llega en [tiempo]. ¿Es para ti o para regalar?'],
+    ['Haz que alguien intente comprarte', 'Que siga todo el camino, del perfil hasta el pago, y te diga dónde se perdió. Arregla eso primero.'],
+  ]],
+  ['Semana 3: sal a buscar', 'Primero los que ya te conocen, después los que no.', [
+    ['Escríbeles a clientes que no volvieron', 'Diez, uno por uno y con su nombre. Nada de mensajes masivos.', 'Hola, [nombre]. Hace un tiempo nos compraste [producto]. ¿Cómo te salió? Te escribo porque nos llegó [novedad] y me acordé de ti.'],
+    ['Haz una lista de 10 posibles aliados', 'Negocios que ya le venden a tu mismo cliente, pero otra cosa. Si vendes vestidos de fiesta: maquilladoras, salones y fotógrafos.'],
+    ['Escríbeles a los primeros 5', 'Llega con una idea concreta, no con "hagamos algo juntos".', 'Hola, [nombre]. Tengo [negocio] y creo que compartimos clientes. Te propongo algo sencillo: yo te recomiendo con los míos y tú a mí con los tuyos, durante un mes. ¿Te suena?'],
+    ['Publica tu primer video', 'El del producto en uso. Al final di qué hacer: escribirte o entrar a la tienda. Una sola cosa.'],
+    ['Pon tus 3 videos como anuncio', 'Los 3 al mismo tiempo, para que lleguen a gente que no te conoce. Usa una plata que puedas gastar sin tocar la nómina.'],
+    ['Anota de dónde llega cada persona', 'Pregúntales a todos cómo supieron de ti. Recomendado, aliado, anuncio o publicación.'],
+    ['Retoma a los que preguntaron y no compraron', 'Los anuncios déjalos quietos, todavía es muy pronto para juzgarlos.', 'Hola, [nombre]. Me quedé pensando en lo que buscabas. ¿Lo resolviste o todavía te puedo ayudar con [producto]?'],
+  ]],
+  ['Semana 4: mira los números y repite', 'Quédate con lo que trajo clientes y suelta lo demás.', [
+    ['Cuenta lo que pasó', 'Cuántos te escribieron, cuántos compraron y cuánto gastaste. Separado por cada fuente que anotaste.'],
+    ['Saca cuánto te costó cada cliente nuevo', 'Lo que gastaste en anuncios, dividido entre los clientes que llegaron por ahí. Compáralo con el número del día 6.'],
+    ['Apaga el anuncio que peor va', 'Míralo por ventas, no por me gusta. Si ninguno ha vendido, revisa primero qué pasó con los que escribieron.'],
+    ['Graba 2 versiones del que mejor va', 'La misma idea con otro comienzo. No le cambies solo la música.'],
+    ['Llama a 3 que dijeron que no', 'Pregunta qué les faltó para comprar y escucha. No es para volver a venderles.'],
+    ['Escríbeles a los otros 5 aliados', 'Usa el mensaje del día 17 y cámbiale lo que no entendieron los primeros.'],
+    ['Sube las 2 versiones nuevas', 'Ponlas al lado del anuncio que dejaste prendido.'],
+    ['Repite la cuenta del día 1', 'De tus últimos 10 clientes, ¿cuántos llegaron recomendados ahora? Compara los dos números.'],
+    ['Deja un día fijo a la semana', 'Una hora para tres cosas: revisar números, grabar un video y escribirles a 5 personas. Ponla en el calendario, también cuando estés lleno de pedidos.'],
+  ]],
+];
+const $ = s => document.querySelector(s);
+// En el navegador de Instagram el guardado puede estar bloqueado: la página sigue funcionando sin él
+const leer = () => { try { return JSON.parse(localStorage.getItem('plan30')) || {}; } catch { return {}; } };
+const guardar = () => { try { localStorage.setItem('plan30', JSON.stringify(est)); } catch {} };
+const est = { dias: [], n: null, ...leer() };
+
+const LECTURA = n => n <= 3 ? 'Ya tienes otras formas de conseguir clientes. Usa el plan para saber cuál te trae los mejores y ponerle más fuerza.'
+  : n <= 6 ? 'Estás a mitad de camino. Si los recomendados bajan un mes, se nota en la caja. La semana 3 es la más importante para ti.'
+  : 'Casi todas tus ventas dependen de que otro se acuerde de ti. Haz el plan en orden y no te saltes la semana 1.';
+function pintarN() { document.querySelectorAll('.nums button').forEach((b, i) => b.setAttribute('aria-pressed', i === est.n)); $('#lectura').textContent = est.n == null ? '' : LECTURA(est.n); }
+for (let i = 0; i <= 10; i++) { const b = document.createElement('button'); b.type = 'button'; b.textContent = i; b.onclick = () => { est.n = i; guardar(); pintarN(); }; $('.nums').append(b); }
+
+let d = 0;
+$('main').innerHTML = SEMANAS.map(([t, intro, dias]) => `<section class="semana"><div class="ancho"><h2>${t}</h2><p>${intro}</p><ol>${dias.map(([b, x, m]) => { d++; return `<li><label><input type="checkbox" data-d="${d}"><span><b><em>Día ${d}.</em> ${b}</b><span>${x}</span></span></label>${m ? `<div class="mensaje"><p>${m}</p><button type="button">Copiar mensaje</button></div>` : ''}</li>`; }).join('')}</ol></div></section>`).join('');
+
+function pintarDias() {
+  document.querySelectorAll('input[data-d]').forEach(c => { c.checked = est.dias.includes(+c.dataset.d); c.closest('li').classList.toggle('hecho', c.checked); });
+  $('#van').textContent = `${est.dias.length} de 30 días`; $('.barra i').style.width = est.dias.length / 30 * 100 + '%';
+}
+$('main').addEventListener('change', e => { const n = +e.target.dataset.d; est.dias = e.target.checked ? [...est.dias, n] : est.dias.filter(x => x !== n); guardar(); pintarDias(); });
+$('main').addEventListener('click', async e => {
+  if (!e.target.matches('.mensaje button')) return;
+  const p = e.target.previousElementSibling;
+  try { await navigator.clipboard.writeText(p.textContent); e.target.textContent = 'Copiado'; }
+  catch { getSelection().selectAllChildren(p); e.target.textContent = 'Seleccionado, cópialo'; }
+  setTimeout(() => e.target.textContent = 'Copiar mensaje', 2000);
+});
+pintarN(); pintarDias();
+</script>
+</body>
+</html>
